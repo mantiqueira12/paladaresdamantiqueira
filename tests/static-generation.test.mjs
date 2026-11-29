@@ -142,6 +142,22 @@ test('FAQs próprias aparecem somente na página correspondente e no mesmo FAQPa
   }
 });
 
+test('ceias medem o clique no WhatsApp como solicitar_orcamento, sem enviar o texto da mensagem', () => {
+  const root = fixture();
+  try {
+    const result = runGenerator(root);
+    assert.equal(result.status, 0, result.stderr);
+    for (const slug of ['jantar-de-natal-na-serra-da-mantiqueira', 'jantar-de-reveillon-na-serra-da-mantiqueira']) {
+      const html = fs.readFileSync(path.join(root, 'dist', slug, 'index.html'), 'utf8');
+      const script = html.match(/<script>(document\.addEventListener\('click'[\s\S]*?)<\/script>/)?.[1];
+      assert.ok(script, slug);
+      assert.match(script, /'solicitar_orcamento'/);
+      assert.ok(script.includes(`pagina:'${slug}'`));
+      assert.doesNotMatch(script, /text|href:/);
+    }
+  } finally { cleanup(root); }
+});
+
 test('gen-landings aborta antes de escrever quando um slug está duplicado', () => {
   const root = fixture();
   try {
