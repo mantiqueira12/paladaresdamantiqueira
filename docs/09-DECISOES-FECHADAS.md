@@ -144,6 +144,7 @@ Tudo aqui está **confirmado** e **não depende de custo real**. Pode entrar na 
 | **Serviços** | ✅ | Cadastrar as 14 experiências públicas e **Só o Serviço**; Feijoada entra somente após a ficha ser ativada. |
 | **Atendimento** | ✅ | Negócio de área de serviço: atendimento somente no endereço do cliente, com endereço residencial oculto no perfil. |
 | **Avaliações** | ✅ | Criar rotina com clientes reais, pedido neutro e link direto; sem incentivo, seleção por satisfação ou orientação de nota/conteúdo. |
+| **Depoimentos do Google no site** (30/11/2026) | ✅ | Rafael: avaliações espontâneas e públicas do Perfil Google contam com autorização dos clientes para uso no site. Publicar trechos fiéis com primeiro nome e inicial, data de autorização registrada em `src/data/depoimentos.json`, link para o perfil e sem schema `Review`/`aggregateRating`. A avaliação "Fernanda Marton" (homônima da confeiteira, segundo Rafael outra pessoa) fica fora dos trechos para não parecer autoavaliação. |
 | **Fotos** | ✅ | As fotos atuais, inclusive as conceituais, podem permanecer temporariamente **no site**. No Perfil da Empresa, publicar somente acervo real com direitos confirmados. A substituição gradual do site fica para quando houver material próprio; não apagar em bloco agora. |
 
 ---
