@@ -4,7 +4,32 @@
     "title": "Ceias de Natal 2026 em Campos do Jordão | Paladares",
     "description": "Ceias de Natal com sobremesa incluída e porções para o seu grupo. Entrega gratuita em Campos do Jordão em 24/12, das 10h às 15h. Pedidos até 20/12.",
     "h1": "O Natal começa à mesa.",
-    "faq": [],
+    "faq": [
+      {
+        "pergunta": "Onde passar a ceia de Natal em Campos do Jordão sem sair do chalé?",
+        "resposta": "A ceia da Paladares chega pronta à casa ou ao chalé onde você está em Campos do Jordão, em 24/12, das 10h às 15h, com entrega gratuita. Os preparos quentes vêm prontos para aquecer: não é preciso reservar restaurante nem hotel para celebrar com o seu grupo."
+      },
+      {
+        "pergunta": "Até quando posso encomendar a ceia de Natal 2026?",
+        "resposta": "Os pedidos vão até 20/12/2026, sujeitos à disponibilidade. Há condição especial para pedidos fechados até 10/12. Para garantir a sua ceia, informe pelo WhatsApp o número de convidados, a cidade e, se já escolheu, qual das três ceias deseja."
+      },
+      {
+        "pergunta": "Para quantas pessoas é a ceia de Natal?",
+        "resposta": "Cada ceia é calculada para o tamanho do seu grupo. Você informa quantas pessoas vão à mesa e Rafael envia a proposta com as quantidades e o valor de cada preparo."
+      },
+      {
+        "pergunta": "A ceia de Natal inclui sobremesa?",
+        "resposta": "Sim. A Clássica e a Celebração incluem uma sobremesa à escolha, e a Reserva da Mantiqueira inclui duas. A torta de três chocolates com avelãs, do Ateliê Fernanda Marton, pode ser encomendada à parte."
+      },
+      {
+        "pergunta": "Como a ceia é entregue e como funciona o pagamento?",
+        "resposta": "A ceia chega em embalagens descartáveis, com os preparos quentes prontos para aquecer. O pagamento é de 50% de sinal via Pix para confirmar o pedido, e o saldo é pago no dia da entrega."
+      },
+      {
+        "pergunta": "Vocês entregam a ceia fora de Campos do Jordão?",
+        "resposta": "A entrega gratuita é em Campos do Jordão. Para outras cidades da serra, consulte pelo WhatsApp a viabilidade e a taxa de entrega antes de fechar o pedido."
+      }
+    ],
     "serviceName": "Ceias de Natal por encomenda em Campos do Jordão",
     "breadcrumb": "Natal na serra",
     "chip": "Natal na serra",
@@ -16,7 +41,32 @@
     "title": "Ceias de Réveillon 2026–2027 em Campos do Jordão | Paladares",
     "description": "Ceias de Réveillon com sobremesa incluída e porções para o seu grupo. Entrega gratuita em Campos do Jordão em 31/12, das 10h às 15h. Pedidos até 27/12.",
     "h1": "Um novo ano à sua mesa.",
-    "faq": [],
+    "faq": [
+      {
+        "pergunta": "Onde passar o Réveillon em Campos do Jordão com uma ceia pronta no chalé?",
+        "resposta": "A ceia de Réveillon da Paladares chega pronta à casa ou ao chalé onde você está em Campos do Jordão, em 31/12/2026, das 10h às 15h, com entrega gratuita. Os preparos quentes vêm prontos para aquecer: você recebe o ano novo à sua mesa, sem reservar restaurante nem hotel."
+      },
+      {
+        "pergunta": "Até quando posso encomendar a ceia de Réveillon?",
+        "resposta": "Os pedidos vão até 27/12/2026, sujeitos à disponibilidade. Há condição especial para pedidos fechados até 10/12. Informe pelo WhatsApp o número de convidados, a cidade e, se já escolheu, qual das três ceias deseja."
+      },
+      {
+        "pergunta": "Para quantas pessoas é a ceia de Réveillon?",
+        "resposta": "Cada ceia é calculada para o tamanho do seu grupo. Você informa quantas pessoas vão à mesa e Rafael envia a proposta com as quantidades e o valor de cada preparo."
+      },
+      {
+        "pergunta": "A ceia de Réveillon inclui sobremesa?",
+        "resposta": "Sim. A Clássica e a Celebração incluem uma sobremesa à escolha, e a Reserva da Mantiqueira inclui duas, entre pudim, mousse, creme de limão-siciliano, pavlova, torta de limão-siciliano e cheesecake."
+      },
+      {
+        "pergunta": "Como a ceia é entregue e como funciona o pagamento?",
+        "resposta": "A ceia chega em embalagens descartáveis, com os preparos quentes prontos para aquecer. O pagamento é de 50% de sinal via Pix para confirmar o pedido, e o saldo é pago no dia da entrega."
+      },
+      {
+        "pergunta": "Vocês entregam a ceia fora de Campos do Jordão?",
+        "resposta": "A entrega gratuita é em Campos do Jordão. Para outras cidades da serra, consulte pelo WhatsApp a viabilidade e a taxa de entrega antes de fechar o pedido."
+      }
+    ],
     "serviceName": "Ceias de Réveillon por encomenda em Campos do Jordão",
     "breadcrumb": "Réveillon na serra",
     "chip": "Réveillon na serra",

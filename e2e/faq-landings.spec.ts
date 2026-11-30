@@ -44,10 +44,15 @@ test('FAQ das landings mantém pergunta acessível, estado nativo e indicador de
     expect(response.ok(), `${path} should be generated`).toBe(true);
     const html = await response.text();
     if (path === '/jantar-de-natal-na-serra-da-mantiqueira/' || path === '/jantar-de-reveillon-na-serra-da-mantiqueira/') {
-      // A campanha de encomendas substitui a landing antiga de chef em casa.
+      // A campanha de encomendas substitui a landing antiga de chef em casa e traz
+      // dúvidas próprias das ceias, visíveis e iguais ao FAQPage.
       expect(html).toContain('id="encomendar"');
-      expect(html).not.toContain('FAQPage');
-      expect(html).not.toContain('class="faq-indicator"');
+      expect(html).toContain('id="duvidas"');
+      expect(html).toContain('FAQPage');
+      const secao = html.match(/<section class="faq-ceia" id="duvidas"[\s\S]*?<\/section>/)?.[0] ?? '';
+      const duvidas = secao.match(/<summary>/g) ?? [];
+      expect(duvidas.length, path).toBeGreaterThanOrEqual(5);
+      expect(secao.match(/class="faq-indicator" aria-hidden="true"/g) ?? [], path).toHaveLength(duvidas.length);
       continue;
     }
     const summaries = html.match(/<summary>/g) ?? [];
