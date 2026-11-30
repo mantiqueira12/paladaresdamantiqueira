@@ -44,6 +44,7 @@ import Hero from './components/Hero';
 import OccasionDoors from './components/OccasionDoors';
 import LoadingImage from './components/LoadingImage';
 import CampaignNotice from './components/CampaignNotice';
+import AvaliacoesGoogle from './components/AvaliacoesGoogle';
 
 // Foto do chef em public/ (caminho estático, sem hash de bundle): assim o HTML
 // pré-renderizado (SSG) e o cliente apontam para a mesma URL e a hidratação casa.
@@ -329,6 +330,8 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <AvaliacoesGoogle />
 
         {/* FAQ */}
         <section id="faq" className="py-24 px-6 md:py-32 section-border-top bg-white">

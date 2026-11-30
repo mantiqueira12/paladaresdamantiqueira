@@ -30,7 +30,6 @@ const IG_MARCA = 'https://www.instagram.com/paladaresdamantiqueira/';
 const IG_CHEF = 'https://www.instagram.com/rafaeldjacob/';
 const IG_ATELIE = 'https://www.instagram.com/fernandamarton.docesmomentos/';
 const GBP_URL = 'https://www.google.com/maps/place/?q=place_id:ChIJzXUll8iJzJQR2SJ60hPQGyk';
-const REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJzXUll8iJzJQR2SJ60hPQGyk';
 const GA_ID = 'G-42VSMJHHFD';
 const EYEBROW = 'Chef Particular · Serra da Mantiqueira';
 
@@ -89,12 +88,55 @@ if (!fs.existsSync(homePath) || !/<div\s+id=["']root["'][^>]*\bdata-prerendered=
   throw new Error('[gen-landings] home não está pré-renderizada em dist/index.html; abortei antes de escrever as landings.');
 }
 
+// Prova social real: selo do Perfil Google (nota e total conferidos, com data) e
+// trechos de avaliações reproduzidos somente com autorização registrada do autor.
+// Nenhum Review/aggregateRating vai para o JSON-LD (avaliações da própria empresa
+// não são elegíveis a estrelas no Google).
+const DEPOIMENTOS = load('depoimentos.json');
+const depoimentosAutorizados = (slug) =>
+  (DEPOIMENTOS.depoimentos ?? []).filter(
+    (d) => d.trecho && d.nome && d.autorizadoEm && (!d.paginas?.length || d.paginas.includes(slug)),
+  );
+const mesConferido = (iso) => {
+  const [ano, mes] = iso.split('-');
+  return `${['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][Number(mes) - 1]}/${ano}`;
+};
+function depoimentosHtml(n) {
+  const { perfil } = DEPOIMENTOS;
+  const lista = depoimentosAutorizados(n.slug);
+  const cartoes = lista.length
+    ? `<ul class="depo-list">${lista
+        .map(
+          (d) =>
+            `<li><blockquote><p>“${esc(d.trecho)}”</p></blockquote><p class="depo-autor">${esc(d.nome)}${[d.ocasiao, d.cidade, d.mes].filter(Boolean).map((t) => ` · ${esc(t)}`).join('')}</p></li>`,
+        )
+        .join('')}</ul>`
+    : '';
+  return `      <section class="block cream" id="avaliacoes">
+        <div class="wrap review-cta">
+          <span class="eyebrow-dark">Avaliações</span>
+          <h2>O que dizem no Google</h2>
+          <p class="depo-selo"><span aria-hidden="true">★</span> <strong>${esc(perfil.nota)}</strong> no Google · ${perfil.total} avaliações <small>(conferido em ${mesConferido(perfil.conferidoEm)})</small></p>
+          ${cartoes}
+          ${lista.length ? '<p class="depo-nota">Trechos reproduzidos com autorização dos autores.</p>' : ''}
+          <div class="depo-acoes">
+            <a class="btn" href="${esc(perfil.url)}" target="_blank" rel="noopener">Ver as avaliações no Google</a>
+            <a class="depo-link" href="${esc(perfil.avaliarUrl)}" target="_blank" rel="noopener">Já viveu uma experiência? Deixe a sua avaliação</a>
+          </div>
+        </div>
+      </section>`;
+}
+
 // FAQ geral reaproveitado da home — subconjunto que faz sentido em toda landing.
 // O MESMO conjunto é exibido na página E emitido como FAQPage JSON-LD (o Google
 // exige que o conteúdo do schema esteja visível na página).
 const FAQ_TODAS = load('faq.json');
 const FAQ_LANDING = [FAQ_TODAS[0], FAQ_TODAS[1], FAQ_TODAS[2], FAQ_TODAS[4], FAQ_TODAS[6]].filter(Boolean);
-const faqDaLanding = (landing) => [...FAQ_LANDING, ...(landing.faq ?? [])];
+// Páginas de ceia usam apenas as próprias perguntas: as gerais falam do chef em casa.
+const faqDaLanding = (landing) =>
+  landing.encomendasNatal || landing.encomendasReveillon
+    ? (landing.faq ?? [])
+    : [...FAQ_LANDING, ...(landing.faq ?? [])];
 
 /* ------------------------------------------------------------------ ícones SVG */
 const ICO = {
@@ -234,7 +276,9 @@ function jsonld(n) {
       acceptedAnswer: { '@type': 'Answer', text: jl(f.resposta) },
     })),
   };
-  return [website, provider, person, service, breadcrumb, ...(encomendas ? [] : [faq])]
+  // Ceias só emitem FAQPage quando têm perguntas próprias visíveis (nunca FAQ só em schema).
+  const faqVisivel = faqDaLanding(n).length > 0;
+  return [website, provider, person, service, breadcrumb, ...(faqVisivel ? [faq] : [])]
     .map((d) => `<script type="application/ld+json">\n${JSON.stringify(d, null, 2).replace(/</g, '\\u003c')}\n</script>`)
     .join('\n    ');
 }
@@ -356,6 +400,18 @@ const CSS = `
   .chef p{color:rgba(253,251,247,.84);font-weight:300;font-size:1.08rem;margin-bottom:18px}
   .chef .quote{border-left:2px solid var(--terracotta);padding-left:22px;font-style:italic;color:rgba(253,251,247,.92)}
 
+  /* avaliações reais: selo do Perfil Google + trechos autorizados */
+  .depo-selo{font-size:1.05rem;color:var(--charcoal)!important;font-weight:400!important}
+  .depo-selo span{color:var(--terracotta)}
+  .depo-selo small{display:block;font-size:.78rem;color:rgba(45,45,45,.72);margin-top:4px}
+  .depo-list{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:18px;text-align:left}
+  .depo-list li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+  .depo-list blockquote{margin:0}
+  .depo-list blockquote p{font-family:'Playfair Display',serif;font-size:1.1rem;font-style:italic;margin:0 0 10px;color:var(--charcoal)}
+  .depo-autor{font-size:.82rem;margin:0!important;color:rgba(45,45,45,.78)}
+  .depo-nota{font-size:.78rem!important}
+  .depo-acoes{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .depo-link{font-size:.9rem;color:var(--charcoal);text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
   /* convite para avaliação — sem nota ou depoimento ilustrativo */
   .review-cta{text-align:center;max-width:760px;margin:0 auto}
   .review-cta p{color:rgba(45,45,45,.82);font-weight:300;margin:0 auto 28px;max-width:54ch}
@@ -518,7 +574,23 @@ function encomendasPage(n) {
     .replace('Paladares da Mantiqueira, Chef Rafael Jacob. Tábua de queijos de Origens da Serra.', imageAlt)
     .replace(/<link rel="preload" as="(?:image|font)"[^>]*>/g, '');
   const content = fs.readFileSync(path.join(root, `src/content/${reveillon ? 'reveillon' : 'natal'}.html`), 'utf8');
-  return `<!doctype html><html lang="pt-BR"><head>${metadata}${jsonld(n)}</head><body>${content}${trackCeiaWhatsApp(n)}</body></html>`;
+  const duvidas = faqCeia(n);
+  // As dúvidas entram depois de "Como encomendar", antes do rodapé da página.
+  const corpo = duvidas ? content.replace('<footer>', `${duvidas}<footer>`) : content;
+  if (duvidas && corpo === content) throw new Error(`[gen-landings] rodapé não encontrado em ${n.slug}`);
+  return `<!doctype html><html lang="pt-BR"><head>${metadata}${jsonld(n)}</head><body>${corpo}${trackCeiaWhatsApp(n)}</body></html>`;
+}
+
+// Mesma fonte do FAQPage: o texto visível e o schema não podem divergir.
+function faqCeia(n) {
+  const itens = faqDaLanding(n);
+  if (!itens.length) return '';
+  return `<section class="faq-ceia" id="duvidas" aria-labelledby="duvidas-titulo"><h2 id="duvidas-titulo">Dúvidas comuns</h2><div>${itens
+    .map(
+      (f) =>
+        `<details><summary>${esc(f.pergunta)}<span class="faq-indicator" aria-hidden="true">+</span></summary><p>${esc(f.resposta)}</p></details>`,
+    )
+    .join('')}</div></section>`;
 }
 
 // Conversão das ceias: o clique que abre o WhatsApp vira `solicitar_orcamento`,
@@ -621,14 +693,7 @@ ${headerHtml(n)}
         </div>
       </section>
 
-      <section class="block cream">
-        <div class="wrap review-cta">
-          <span class="eyebrow-dark">Sua experiência</span>
-          <h2>Já viveu uma experiência comigo?</h2>
-          <p>Seu relato sincero ajuda outras pessoas a conhecerem o Paladares da Mantiqueira.</p>
-          <a class="btn" href="${REVIEW_URL}" target="_blank" rel="noopener">Deixar uma avaliação no Google</a>
-        </div>
-      </section>
+${depoimentosHtml(n)}
 
       <section class="block">
         <div class="wrap">

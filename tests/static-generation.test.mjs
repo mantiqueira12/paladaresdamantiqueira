@@ -17,7 +17,7 @@ function fixture() {
   fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
   fs.copyFileSync(path.join(projectRoot, 'scripts', 'gen-landings.mjs'), path.join(root, 'scripts', 'gen-landings.mjs'));
   fs.copyFileSync(path.join(projectRoot, 'scripts', 'catalogo-publico.mjs'), path.join(root, 'scripts', 'catalogo-publico.mjs'));
-  for (const name of ['cidades.json', 'sazonais.json', 'nichos.json', 'faq.json', 'tokens.json', 'experiencias.json']) {
+  for (const name of ['cidades.json', 'sazonais.json', 'nichos.json', 'faq.json', 'tokens.json', 'experiencias.json', 'depoimentos.json']) {
     fs.copyFileSync(path.join(projectRoot, 'src', 'data', name), path.join(root, 'src', 'data', name));
   }
   fs.copyFileSync(path.join(projectRoot, 'public', 'llms.txt'), path.join(root, 'public', 'llms.txt'));
@@ -89,7 +89,7 @@ test('Réveillon oferece as ceias confirmadas, com porções sob medida e sobrem
     assert.equal(result.status, 0, result.stderr);
     const html = fs.readFileSync(path.join(root, 'dist', 'jantar-de-reveillon-na-serra-da-mantiqueira', 'index.html'), 'utf8');
     for (const text of ['27/12/2026', '31/12/2026', '10h às 15h', 'Entrega gratuita em Campos do Jordão', 'id="encomendar"', 'Costelinha assada ao barbecue de romã', 'açafrão em pistilos', 'panko', 'Waldorf', 'pistache e mel trufado', 'Bacalhau confitado', 'porções calculadas para o seu grupo', 'pedidos fechados até 10/12']) assert.ok(html.includes(text), text);
-    assert.doesNotMatch(html, /R\$|4–6 pessoas|6–8 pessoas|8–10 pessoas|FAQPage|24\/12|20\/12|chef-em-casa|cardápio não é fechado/i);
+    assert.doesNotMatch(html, /R\$|4–6 pessoas|6–8 pessoas|8–10 pessoas|24\/12|20\/12|chef-em-casa|cardápio não é fechado/i);
     assert.doesNotMatch(html, /Trifle|Floresta Negra|três chocolates|Sobremesas à parte|750 g de cada|1 kg de cada/i);
     assert.match(html, /Pudim de leite condensado com baunilha/);
     assert.equal((html.match(/Uma sobremesa incluída/g) ?? []).length, 2);
@@ -140,6 +140,57 @@ test('FAQs próprias aparecem somente na página correspondente e no mesmo FAQPa
   } finally {
     cleanup(root);
   }
+});
+
+test('ceias mostram dúvidas próprias visíveis, iguais ao FAQPage, sem perguntas gerais do chef', () => {
+  const root = fixture();
+  try {
+    const result = runGenerator(root);
+    assert.equal(result.status, 0, result.stderr);
+    const sazonais = JSON.parse(fs.readFileSync(path.join(root, 'src', 'data', 'sazonais.json'), 'utf8'));
+    for (const landing of sazonais.filter(n => n.encomendasNatal || n.encomendasReveillon)) {
+      assert.ok(landing.faq.length >= 5, landing.slug);
+      const html = fs.readFileSync(path.join(root, 'dist', landing.slug, 'index.html'), 'utf8');
+      const secao = html.match(/<section class="faq-ceia" id="duvidas"[\s\S]*?<\/section>/)?.[0];
+      assert.ok(secao, landing.slug);
+      assert.ok(html.indexOf('id="encomendar"') < html.indexOf('id="duvidas"'));
+      const visiveis = [...secao.matchAll(/<summary>([^<]*)</g)].map(m => m[1]);
+      const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+      const faq = schemas.find(s => s['@type'] === 'FAQPage');
+      assert.deepEqual(faq.mainEntity.map(q => q.name), landing.faq.map(f => f.pergunta));
+      assert.equal(visiveis.length, landing.faq.length);
+      assert.doesNotMatch(secao, /R\$|wa\.me|porç/i);
+    }
+  } finally { cleanup(root); }
+});
+
+test('avaliações mostram só o selo do Perfil Google e trechos autorizados, sem schema de Review', () => {
+  const root = fixture();
+  try {
+    const file = path.join(root, 'src', 'data', 'depoimentos.json');
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    data.depoimentos = [
+      { trecho: 'Trecho autorizado geral', nome: 'Ana', mes: 'ago/2026', autorizadoEm: '2026-12-01' },
+      { trecho: 'Trecho sem autorização', nome: 'Bia', mes: 'set/2026' },
+      { trecho: 'Trecho só de Campos', nome: 'Caio', autorizadoEm: '2026-12-01', paginas: ['chef-particular-em-campos-do-jordao'] },
+    ];
+    fs.writeFileSync(file, JSON.stringify(data));
+    const result = runGenerator(root);
+    assert.equal(result.status, 0, result.stderr);
+    const campos = fs.readFileSync(path.join(root, 'dist', 'chef-particular-em-campos-do-jordao', 'index.html'), 'utf8');
+    const goncalves = fs.readFileSync(path.join(root, 'dist', 'chef-particular-em-goncalves', 'index.html'), 'utf8');
+    for (const html of [campos, goncalves]) {
+      assert.match(html, /<strong>5,0<\/strong> no Google · 3 avaliações/);
+      assert.match(html, /conferido em nov\/2026/);
+      assert.ok(html.includes('Trecho autorizado geral'));
+      assert.ok(!html.includes('Trecho sem autorização'));
+      assert.doesNotMatch(html, /aggregateRating|"@type": "Review"/);
+    }
+    assert.ok(campos.includes('Trecho só de Campos'));
+    assert.ok(!goncalves.includes('Trecho só de Campos'));
+    const natal = fs.readFileSync(path.join(root, 'dist', 'jantar-de-natal-na-serra-da-mantiqueira', 'index.html'), 'utf8');
+    assert.ok(!natal.includes('Trecho autorizado geral'));
+  } finally { cleanup(root); }
 });
 
 test('ceias medem o clique no WhatsApp como solicitar_orcamento, sem enviar o texto da mensagem', () => {

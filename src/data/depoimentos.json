@@ -1,0 +1,25 @@
+{
+  "perfil": {
+    "nota": "5,0",
+    "total": 3,
+    "conferidoEm": "2026-11-30",
+    "url": "https://www.google.com/maps/place/?q=place_id:ChIJzXUll8iJzJQR2SJ60hPQGyk",
+    "avaliarUrl": "https://search.google.com/local/writereview?placeid=ChIJzXUll8iJzJQR2SJ60hPQGyk"
+  },
+  "depoimentos": [
+    {
+      "trecho": "Parecia que tínhamos levado um restaurante incrível para dentro de casa, mas com uma experiência muito mais íntima e personalizada.",
+      "nome": "Jessica R.",
+      "ocasiao": "Aniversário em casa alugada",
+      "cidade": "Santo Antônio do Pinhal",
+      "mes": "ago/2026",
+      "autorizadoEm": "2026-11-30"
+    },
+    {
+      "trecho": "Experiência excelente, realmente nota 10/10. O Rafael é muito atencioso. Além de toda atenção na negociação e desenvolvimento do cardápio, no dia da experiência ele explica com detalhes e traz surpresas super agradáveis.",
+      "nome": "Roberto V.",
+      "mes": "2026",
+      "autorizadoEm": "2026-11-30"
+    }
+  ]
+}
