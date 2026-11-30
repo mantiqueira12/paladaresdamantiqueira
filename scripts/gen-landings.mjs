@@ -382,7 +382,7 @@ const CSS = `
   ul.list li:before{content:"";position:absolute;left:0;top:10px;width:9px;height:9px;border-radius:999px;background:var(--terracotta)}
 
   /* passos */
-  .steps{display:grid;gap:20px}
+  .steps{display:grid;gap:20px;list-style:none;margin:0;padding:0}
   @media(min-width:768px){.steps{grid-template-columns:repeat(3,1fr)}}
   .step{border:1px solid var(--line);border-radius:16px;padding:32px;background:#fff;transition:transform .4s,box-shadow .4s}
   .step:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,.08)}
@@ -672,11 +672,11 @@ ${headerHtml(n)}
         <div class="wrap">
           <span class="eyebrow-dark">O Processo</span>
           <h2>Simples como deve ser</h2>
-          <div class="steps">
-            <div class="step"><span class="num">01</span><b>Você faz o pedido</b><p>Escolhe a experiência (ou conta o que deseja) e informa a data, o horário e o número de convidados, se já souber. O WhatsApp abre com o pedido preparado para você revisar e enviar.</p></div>
-            <div class="step"><span class="num">02</span><b>Confirmamos a data</b><p>Monto o seu orçamento sob medida e reservo o dia com um sinal de 50%. A data passa a ser sua.</p></div>
-            <div class="step"><span class="num">03</span><b>A experiência acontece</b><p>Eu orquestro a cozinha de forma invisível. Você aproveita os abraços, a conversa e os sabores.</p></div>
-          </div>
+          <ol class="steps">
+            <li class="step"><span class="num" aria-hidden="true">01</span><b>Você faz o pedido</b><p>Escolhe a experiência (ou conta o que deseja) e informa a data, o horário e o número de convidados, se já souber. O WhatsApp abre com o pedido preparado para você revisar e enviar.</p></li>
+            <li class="step"><span class="num" aria-hidden="true">02</span><b>Confirmamos a data</b><p>Monto o seu orçamento sob medida e reservo o dia com um sinal de 50%. A data passa a ser sua.</p></li>
+            <li class="step"><span class="num" aria-hidden="true">03</span><b>A experiência acontece</b><p>Eu orquestro a cozinha de forma invisível. Você aproveita os abraços, a conversa e os sabores.</p></li>
+          </ol>
         </div>
       </section>
 

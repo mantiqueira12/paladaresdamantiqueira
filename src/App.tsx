@@ -260,7 +260,7 @@ export default function App() {
               </span>
               <SectionHeading>Simples como deve ser</SectionHeading>
             </div>
-            <div className="grid md:grid-cols-3 gap-12">
+            <ol className="grid md:grid-cols-3 gap-12 list-none p-0 m-0">
               <StepCard
                 number="01"
                 icon={<Sparkles size={22} />}
@@ -279,7 +279,7 @@ export default function App() {
                 title="A experiência acontece"
                 description="Eu orquestro a cozinha. Você aproveita os abraços, a conversa e os sabores — sem se preocupar com nada."
               />
-            </div>
+            </ol>
           </div>
         </section>
 
