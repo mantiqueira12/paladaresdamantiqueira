@@ -518,7 +518,14 @@ function encomendasPage(n) {
     .replace('Paladares da Mantiqueira, Chef Rafael Jacob. Tábua de queijos de Origens da Serra.', imageAlt)
     .replace(/<link rel="preload" as="(?:image|font)"[^>]*>/g, '');
   const content = fs.readFileSync(path.join(root, `src/content/${reveillon ? 'reveillon' : 'natal'}.html`), 'utf8');
-  return `<!doctype html><html lang="pt-BR"><head>${metadata}${jsonld(n)}</head><body>${content}</body></html>`;
+  return `<!doctype html><html lang="pt-BR"><head>${metadata}${jsonld(n)}</head><body>${content}${trackCeiaWhatsApp(n)}</body></html>`;
+}
+
+// Conversão das ceias: o clique que abre o WhatsApp vira `solicitar_orcamento`,
+// o mesmo evento-chave da home e das landings. Só categorias fixas (menu e página);
+// o texto da mensagem não é enviado ao GA4.
+function trackCeiaWhatsApp(n) {
+  return `<script>document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');if(!a||typeof window.gtag!=='function')return;const m=a.closest('article.menu');try{window.gtag('event','solicitar_orcamento',{origem:'landing_ceia',experiencia:m&&['classica','celebracao','reserva'].includes(m.id)?m.id:'(nao_informada)',pagina:'${n.slug}'})}catch{}});</script>`;
 }
 
 function page(n) {
