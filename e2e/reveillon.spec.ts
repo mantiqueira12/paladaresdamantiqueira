@@ -4,7 +4,7 @@ const ROUTE = '/jantar-de-reveillon-na-serra-da-mantiqueira/';
 
 test('Réveillon abre os três menus e mantém o pedido específico por WhatsApp', async ({ page }) => {
   await page.goto(ROUTE);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Sua ceia de Réveillon');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Ceia de Réveillon em Campos do Jordão');
   for (const [id, name] of [['classica', 'Clássica'], ['celebracao', 'Celebração'], ['reserva', 'Reserva da Mantiqueira']]) {
     const menu = page.locator(`#${id} details`);
     await menu.locator('summary').focus();
