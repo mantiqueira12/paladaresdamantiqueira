@@ -42,7 +42,7 @@ extras_recomendados: ["estação de antepastos da serra", "carta de cervejas art
 - **Pizza doce Romeu e Julieta** — goiabada cremosa e queijo da serra, o clássico afetivo brasileiro em versão de forno.
 
 ## Inclui / Exclui
-- **Inclui (camada Completa):** curadoria do menu, compra dos insumos, montagem das estações, massa de fermentação natural e execução no forno durante toda a noite, sobremesa assinada pela Fernanda Marton Ateliê e deslocamento por toda a Serra (até ~100 km, alcançando São José dos Campos).
+- **Inclui (camada Completa):** curadoria do menu, compra dos insumos, montagem das estações, massa de fermentação natural e execução no forno durante toda a noite, sobremesa assinada pela Fernanda Marton Ateliê e deslocamento incluso em Campos do Jordão (nas demais cidades, taxa combinada no orçamento).
 - **Inclui (Só o Serviço):** o chef leva a mão de obra, comanda o forno e tira as pizzas a noite toda; o cliente compra os insumos e cuida da logística (forno/estrutura, bebidas, louças). Mínimo de 3h, R$100/h.
 - **Exclui:** aluguel de forno a lenha/estrutura de assar caso a casa não tenha, locação de mobiliário, louças e taças, bebidas e equipe de salão dedicada (sob orçamento como extra).
 

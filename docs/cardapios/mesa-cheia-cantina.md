@@ -48,7 +48,7 @@ extras_recomendados: ["estação de massa fresca ao vivo", "harmonização de vi
 - **Mousse Rocher** — mousse de chocolate com avelãs e creme de avelã, com crocante para imitar um Ferrero Rocher de colher.
 
 ## Inclui / Exclui
-- **Inclui:** curadoria do menu com Rafael, compra de todos os insumos, massa fresca feita à mão, dois molhos escolhidos com você, execução completa na sua cozinha, sobremesa assinada pela Fernanda Marton Ateliê, e deslocamento por toda a Serra até ~100 km (até São José dos Campos).
+- **Inclui:** curadoria do menu com Rafael, compra de todos os insumos, massa fresca feita à mão, dois molhos escolhidos com você, execução completa na sua cozinha, sobremesa assinada pela Fernanda Marton Ateliê, e deslocamento incluso em Campos do Jordão (nas demais cidades, taxa combinada no orçamento).
 - **Exclui:** bebidas e aluguel de louças/equipamentos especiais (organizáveis como extra); estrutura de mesa posta além do necessário ao serviço.
 
 ## Extras recomendados

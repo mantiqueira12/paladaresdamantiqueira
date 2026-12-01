@@ -40,7 +40,7 @@ extras_recomendados: ["estação de café especial da Mantiqueira", "kit individ
 - **Eventos de integração** — formatos sob medida para confraternizações e celebrações corporativas, desenhados a partir do briefing.
 
 ## Inclui / Exclui
-- **Inclui:** curadoria do cardápio conforme o briefing, compra dos insumos, execução e montagem das estações pela equipe do chef, doces e confeitaria assinados pela Fernanda Marton Ateliê, e deslocamento incluso por toda a Serra até ~100 km (São José dos Campos). Emissão de nota fiscal e condições para pessoa jurídica sob consulta.
+- **Inclui:** curadoria do cardápio conforme o briefing, compra dos insumos, execução e montagem das estações pela equipe do chef, doces e confeitaria assinados pela Fernanda Marton Ateliê, e deslocamento incluso em Campos do Jordão (nas demais cidades, taxa combinada no orçamento). Emissão de nota fiscal e condições para pessoa jurídica sob consulta.
 - **Exclui:** locação de mobiliário, louças e estrutura de evento além do necessário ao serviço; bebidas alcoólicas; equipe de salão dedicada além da operação (sob orçamento como extra).
 
 ## Extras recomendados

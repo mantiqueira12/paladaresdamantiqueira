@@ -39,7 +39,7 @@ extras_recomendados: ["estação de molhos autorais", "chopp artesanal da serra"
 - **Cookies recém-assados** — crocantes na borda, macios no centro, com gotas generosas de chocolate.
 
 ## Inclui / Exclui
-- **Inclui:** chef no fogo e na chapa durante toda a experiência, montagem participativa guiada e mesa de coberturas e molhos autorais; na experiência completa, também a sobremesa assinada pela Fernanda Marton Ateliê. Deslocamento incluso em toda a Serra até ~100 km (São José dos Campos).
+- **Inclui:** chef no fogo e na chapa durante toda a experiência, montagem participativa guiada e mesa de coberturas e molhos autorais; na experiência completa, também a sobremesa assinada pela Fernanda Marton Ateliê. Deslocamento incluso em Campos do Jordão (nas demais cidades, taxa combinada no orçamento).
 - **Exclui:** na modalidade Só o Serviço, os insumos, bebidas e a logística ficam por conta do cliente; confeitaria e sobremesas do Ateliê não estão incluídas. O chef leva a mão de obra e o toque de chef. Bebidas alcoólicas não acompanham a experiência.
 
 ## Extras recomendados

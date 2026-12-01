@@ -45,7 +45,7 @@ extras_recomendados: ["Tábua de embutidos e queijos da serra de boas-vindas", "
 - **Pudim da Fernanda Marton Ateliê** — o clássico de colher, firme e sedoso, assinado por Fernanda Marton.
 
 ## Inclui / Exclui
-- **Inclui (Completa):** curadoria do menu, compra dos insumos, condução integral da brasa por Rafael, sobremesa da Fernanda Marton Ateliê, montagem e finalização à mesa, e deslocamento incluso por toda a Serra até ~100 km (São José dos Campos).
+- **Inclui (Completa):** curadoria do menu, compra dos insumos, condução integral da brasa por Rafael, sobremesa da Fernanda Marton Ateliê, montagem e finalização à mesa, e deslocamento incluso em Campos do Jordão (nas demais cidades, taxa combinada no orçamento).
 - **Inclui (Só o Serviço):** Rafael no comando da brasa — acende, conduz e serve do fogo de chão à mesa; o cliente compra as carnes e os insumos e cuida da estrutura (parrilla/fogo, lenha, mesa). Mínimo de 3h, R$100/h.
 - **Exclui:** bebidas, aluguel de mobiliário e estrutura de cozinha; os cortes especiais sob encomenda (costela, cupim, costelinha) entram como adicional combinado à parte; na camada Só o Serviço, também os insumos e a confeitaria da Fernanda Marton Ateliê.
 
