@@ -49,7 +49,7 @@ Uma experiência-degustação em cinco tempos, pensada para as noites que merece
 - **Seleção cenográfica da chef Fernanda** — pequenas apresentações de uma seleção de sobremesas do menu da Fernanda Marton, montadas diretamente à mesa no encerramento dos cinco tempos, como espetáculo final da noite.
 
 ## Inclui / Exclui
-- **Inclui:** curadoria do menu, compra dos insumos, execução completa, cinco tempos servidos e narrados pelo chef à mesa, sobremesa da Fernanda Marton Ateliê, deslocamento incluso em toda a Serra até ~100 km (até São José dos Campos), montagem e organização da cozinha ao fim da noite.
+- **Inclui:** curadoria do menu, compra dos insumos, execução completa, cinco tempos servidos e narrados pelo chef à mesa, sobremesa da Fernanda Marton Ateliê, deslocamento incluso em Campos do Jordão (nas demais cidades, taxa combinada no orçamento), montagem e organização da cozinha ao fim da noite.
 - **Exclui:** bebidas e harmonização (extra opcional), louças e taças especiais sob demanda, estrutura de eventos (tendas, mobiliário, equipe de salão além do chef).
 
 ## Extras recomendados

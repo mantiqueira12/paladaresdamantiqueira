@@ -45,7 +45,7 @@ Esta é a vitrine da Fernanda Marton Ateliê: a única experiência da casa em q
 - **Chocolate quente da serra** — cremoso e reconfortante, perfeito para o inverno.
 
 ## Inclui / Exclui
-- **Inclui:** curadoria, compra dos insumos e execução completa; toda a confeitaria assinada por **Doces pela Fernanda Marton Ateliê**; café especial e seleção de chás; montagem da mesa posta no estilo café colonial; deslocamento incluso por toda a Serra até ~100 km (São José dos Campos).
+- **Inclui:** curadoria, compra dos insumos e execução completa; toda a confeitaria assinada por **Doces pela Fernanda Marton Ateliê**; café especial e seleção de chás; montagem da mesa posta no estilo café colonial; deslocamento incluso em Campos do Jordão (nas demais cidades, taxa combinada no orçamento).
 - **Exclui:** aluguel de mobiliário ou louça extra além do combinado; bebidas alcoólicas; estrutura de tenda/aquecimento do espaço.
 
 ## Extras recomendados

@@ -39,7 +39,7 @@ extras_recomendados: ["Harmonização de vinhos da Mantiqueira", "Hora estendida
 - **Fondue de Chocolate Branco com Ninho e Nutella** — chocolate branco aveludado com leite Ninho e Nutella, servido com frutas frescas para mergulhar.
 
 ## Inclui / Exclui
-- **Inclui:** curadoria do menu, compra dos insumos, chef Rafael Jacob no fogo e na técnica durante toda a noite, montagem da mesa de fondue, sobremesa assinada pela Fernanda Marton Ateliê, deslocamento incluso por toda a Serra (até ~100 km, alcançando São José dos Campos) e organização da cozinha ao final.
+- **Inclui:** curadoria do menu, compra dos insumos, chef Rafael Jacob no fogo e na técnica durante toda a noite, montagem da mesa de fondue, sobremesa assinada pela Fernanda Marton Ateliê, deslocamento incluso em Campos do Jordão (nas demais cidades, taxa combinada no orçamento) e organização da cozinha ao final.
 - **Exclui:** bebidas e harmonizações (disponíveis como extra), louças e panelas de fondue caso o cliente prefira as próprias, mobiliário e ambientação da casa.
 
 ## Extras recomendados

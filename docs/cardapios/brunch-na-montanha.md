@@ -44,7 +44,7 @@ extras_recomendados: ["Estação de café especial da Mantiqueira", "Espumante &
 - **Bolos recheados da casa** — em camadas, com recheios cremosos da confeitaria do Ateliê.
 
 ## Inclui / Exclui
-- **Inclui:** curadoria, compra e execução da experiência; ovos da fazenda em preparos variados, pães e viennoiserie da casa, tábuas de frios e queijos da serra, massa ao molho, frutas frescas, café especial da Mantiqueira e sucos; sobremesa e confeitaria assinadas pela Fernanda Marton Ateliê; deslocamento incluso em toda a Serra até ~100 km (São José dos Campos). Sinal de 50% trava a data.
+- **Inclui:** curadoria, compra e execução da experiência; ovos da fazenda em preparos variados, pães e viennoiserie da casa, tábuas de frios e queijos da serra, massa ao molho, frutas frescas, café especial da Mantiqueira e sucos; sobremesa e confeitaria assinadas pela Fernanda Marton Ateliê; deslocamento incluso em Campos do Jordão (nas demais cidades, taxa combinada no orçamento). Sinal de 50% trava a data.
 - **Exclui:** bebidas alcoólicas e espumante (disponíveis como extra); aluguel de mobiliário, louças e estrutura extra além do serviço; horas adicionais além das ~3h combinadas.
 
 ## Extras recomendados

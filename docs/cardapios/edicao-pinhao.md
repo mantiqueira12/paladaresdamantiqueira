@@ -39,7 +39,7 @@ extras_recomendados: ["harmonização de vinhos da serra", "tábua de queijos da
 - **Tartelete de pinhão com framboesa** — massa amanteigada, creme de pinhão e framboesas frescas, o contraste entre o doce da serra e a acidez vibrante da fruta.
 
 ## Inclui / Exclui
-- **Inclui:** curadoria do menu temático de inverno; compra de todos os insumos sazonais (com o pinhão na estação); execução completa pelo chef Rafael Jacob; sobremesa assinada pela Fernanda Marton Ateliê; deslocamento incluso por toda a Serra até ~100 km (até São José dos Campos).
+- **Inclui:** curadoria do menu temático de inverno; compra de todos os insumos sazonais (com o pinhão na estação); execução completa pelo chef Rafael Jacob; sobremesa assinada pela Fernanda Marton Ateliê; deslocamento incluso em Campos do Jordão (nas demais cidades, taxa combinada no orçamento).
 - **Exclui:** bebidas e harmonização (disponíveis como extra); louças e mobiliário especiais; serviço de copa adicional além da operação do chef.
 
 ## Extras recomendados

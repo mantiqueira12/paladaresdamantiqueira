@@ -50,7 +50,7 @@ extras_recomendados: ["taça extra de rótulo reserva da vinícola parceira", "t
 - **Tarte de frutas vermelhas da estação** — acidez viva e massa amanteigada, para fechar a noite no alto.
 
 ## Inclui / Exclui
-- **Inclui:** curadoria e condução do chef à mesa, narrativa de cada vinho tempo a tempo, cinco tempos executados na hora, sobremesa assinada pela Fernanda Marton Ateliê, deslocamento incluso por toda a Serra até São José dos Campos (~100 km), louças e serviço de mesa.
+- **Inclui:** curadoria e condução do chef à mesa, narrativa de cada vinho tempo a tempo, cinco tempos executados na hora, sobremesa assinada pela Fernanda Marton Ateliê, deslocamento incluso em Campos do Jordão (nas demais cidades, taxa combinada no orçamento), louças e serviço de mesa.
 - **Exclui:** os vinhos, quando a carta é fornecida pela casa, são orçados à parte conforme os rótulos escolhidos; taças e rótulos extras fora da harmonização contratada, bar de destilados, decoração e flores, serviço de garçom adicional para grupos maiores (sob orçamento).
 
 ## Extras recomendados

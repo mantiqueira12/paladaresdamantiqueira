@@ -40,7 +40,7 @@ extras_recomendados: ["sangria da casa com frutas da serra", "tábua de embutido
 - **Sorvete artesanal com frutas grelhadas** — frescor cítrico das frutas tostadas no calor do fogo encontrando o sorvete cremoso.
 
 ## Inclui / Exclui
-- **Inclui (Completa):** curadoria do menu, compra dos insumos, a paellera e todo o equipamento de fogo, execução ao vivo por Rafael diante dos convidados, sobremesa assinada pela Fernanda Marton Ateliê, montagem e finalização à mesa, e deslocamento incluso por toda a Serra até ~100 km (São José dos Campos).
+- **Inclui (Completa):** curadoria do menu, compra dos insumos, a paellera e todo o equipamento de fogo, execução ao vivo por Rafael diante dos convidados, sobremesa assinada pela Fernanda Marton Ateliê, montagem e finalização à mesa, e deslocamento incluso em Campos do Jordão (nas demais cidades, taxa combinada no orçamento).
 - **Inclui (Só o Serviço):** Rafael leva a paellera e comanda o fogo do início ao fim — o cliente escolhe e compra os insumos (frutos do mar, frango, truta ou legumes) e cuida da estrutura e das bebidas. Mínimo de 3h, R$100/h.
 - **Exclui:** bebidas e harmonização (oferecidas como extra), aluguel de mobiliário e louça fora do necessário ao serviço; na camada Só o Serviço, também os insumos e a confeitaria da Fernanda Marton Ateliê.
 

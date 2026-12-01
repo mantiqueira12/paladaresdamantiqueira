@@ -40,7 +40,7 @@ extras_recomendados: ["harmonização de vinhos da Mantiqueira", "tábua de quei
 - **Pavlova de frutas vermelhas** — merengue crocante por fora e macio por dentro, com chantilly e frutas vermelhas frescas da estação.
 
 ## Inclui / Exclui
-- **Inclui:** curadoria do menu, compra dos insumos, execução completa no fogo, sobremesa assinada pela Fernanda Marton Ateliê, organização e limpeza da cozinha ao fim da noite, e deslocamento incluso em toda a Serra até ~100 km (até São José dos Campos).
+- **Inclui:** curadoria do menu, compra dos insumos, execução completa no fogo, sobremesa assinada pela Fernanda Marton Ateliê, organização e limpeza da cozinha ao fim da noite, e deslocamento incluso em Campos do Jordão (nas demais cidades, taxa combinada no orçamento).
 - **Exclui:** bebidas e harmonização (oferecidas como extra), aluguel de louça/mobiliário fora do necessário ao serviço, e itens fora do menu curado (estes vivem no caminho Sob Medida).
 
 ## Extras recomendados
