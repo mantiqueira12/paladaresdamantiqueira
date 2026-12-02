@@ -476,6 +476,12 @@ export default function App() {
               © 2026 Rafael Jacob • Todos os direitos reservados
             </p>
             <a
+              href="/privacidade/"
+              className="text-[10px] uppercase tracking-[0.2em] opacity-75 hover:opacity-70 transition-opacity font-bold"
+            >
+              Política de privacidade
+            </a>
+            <a
               href="https://www.instagram.com/fernandamarton.docesmomentos/"
               target="_blank"
               rel="noopener noreferrer"
