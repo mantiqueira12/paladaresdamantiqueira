@@ -140,7 +140,7 @@ export function verifyBuild({
   dist = path.join(projectRoot, 'dist'),
   approvedSlugs = APPROVED_SLUGS,
   sourceSlugs = sourceSlugsFromData(),
-  staticSlugs = ['cardapios'],
+  staticSlugs = ['cardapios', 'privacidade'],
 } = {}) {
   const errors = [];
   const approved = [...approvedSlugs];
@@ -219,9 +219,9 @@ const isCli = process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).hr
 if (isCli) {
   try {
     const result = verifyBuild();
-    if (result.landings !== 15 || result.sitemapUrls !== 17) {
+    if (result.landings !== 15 || result.sitemapUrls !== 18) {
       throw new Error(
-        `[verify-build] manifesto aprovado deveria ter 15 landings e 17 URLs (incluindo catálogo); tem ${result.landings} e ${result.sitemapUrls}`,
+        `[verify-build] manifesto aprovado deveria ter 15 landings e 18 URLs (incluindo catálogo e privacidade); tem ${result.landings} e ${result.sitemapUrls}`,
       );
     }
     console.log(`[verify-build] OK — ${result.pages} páginas indexáveis (${result.landings} landings) e ${result.sitemapUrls} URLs no sitemap.`);

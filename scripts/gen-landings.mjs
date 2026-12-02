@@ -555,6 +555,7 @@ function footerHtml(n = { slug: '404', h1: 'Página não encontrada' }) {
         </div>
         <div class="fbar">
           <span>© 2026 Rafael Jacob · Chef Particular na Serra da Mantiqueira</span>
+          <a href="/privacidade/">Política de privacidade</a>
           <a href="${IG_ATELIE}" target="_blank" rel="noopener">Doces pela Fernanda Marton Ateliê</a>
         </div>
       </div>
@@ -773,6 +774,82 @@ ${footerHtml()}
 `;
 }
 
+
+/* ------------------------------------------------------- política de privacidade */
+function pagePrivacidade() {
+  const url = `${SITE}/privacidade/`;
+  const titulo = 'Política de privacidade | Paladares da Mantiqueira';
+  const descricao = 'Como o Paladares da Mantiqueira trata os dados de quem pede um orçamento e de quem visita o site, por quanto tempo os guarda e como você exerce seus direitos.';
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: titulo,
+    url,
+    inLanguage: 'pt-BR',
+    isPartOf: { '@type': 'WebSite', name: 'Paladares da Mantiqueira', url: `${SITE}/` },
+  };
+  return `<!doctype html>
+<html lang="pt-BR">
+  <head>
+${head(null, { title: titulo, description: descricao, url, canonical: url })}
+    <script type="application/ld+json">${JSON.stringify(ld)}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+${headerHtml({ slug: 'privacidade', h1: 'Política de privacidade' })}
+    <main id="conteudo" tabindex="-1">
+      <section class="block">
+        <div class="wrap" style="max-width:760px">
+          <span class="eyebrow-dark">Privacidade</span>
+          <h1 style="font-size:clamp(30px,5vw,44px);margin:0 0 12px">Política de privacidade</h1>
+          <p><em>Atualizada em 02/12/2026.</em></p>
+          <p>Esta página explica, em linguagem simples, quais dados o <strong>Paladares da Mantiqueira</strong> (Rafael Jacob, chef particular em Campos do Jordão) usa, para quê, por quanto tempo e como você pode pedir acesso, correção ou exclusão.</p>
+
+          <h2>1. Dados que tratamos</h2>
+          <ul>
+            <li><strong>Pedido de orçamento:</strong> o que você nos conta pelo WhatsApp, telefone ou formulário, como nome, telefone, data, cidade, número de pessoas e preferências do menu.</li>
+            <li><strong>Restrições alimentares e de saúde:</strong> só se você informar, para que o evento seja seguro. É dado sensível e é usado apenas para esse evento.</li>
+            <li><strong>Contrato, proposta e recibo</strong> do serviço contratado.</li>
+            <li><strong>Navegação no site:</strong> informações agregadas de acesso (páginas visitadas, cidade aproximada, tipo de aparelho e botões clicados), coletadas pelo Google Analytics. Não registramos seu nome nem seu telefone nessa medição.</li>
+            <li><strong>Erros técnicos do site:</strong> usamos uma ferramenta de monitoramento de erros configurada para não guardar o seu endereço IP.</li>
+          </ul>
+
+          <h2>2. Para que usamos</h2>
+          <p>Para responder ao seu pedido, elaborar propostas, preparar e realizar o evento, emitir contrato e recibo e entender, de forma agregada, quais páginas funcionam para melhorar o site.</p>
+
+          <h2>3. Base legal</h2>
+          <p>Procedimentos preliminares e execução de contrato (seu pedido de orçamento e o serviço contratado); legítimo interesse (medição agregada de acessos, sem identificar você); e consentimento, para dados de saúde que você nos informar. Você pode retirar o consentimento quando quiser.</p>
+
+          <h2>4. Compartilhamento</h2>
+          <p>Não vendemos nem cedemos seus dados. Alguns fornecedores processam dados, inclusive fora do Brasil, para o site e as conversas funcionarem: Google (Analytics e Perfil da Empresa), Meta (WhatsApp e Instagram) e a hospedagem do site. Cada um tem as próprias regras de privacidade e garantias contratuais de proteção de dados.</p>
+
+          <h2>5. Cookies e medição</h2>
+          <p>O site usa o Google Analytics para contar acessos de forma agregada. Você pode bloquear cookies e rastreadores nas configurações do navegador ou usar o complemento de desativação do Google Analytics; o site continua funcionando.</p>
+
+          <h2>6. Por quanto tempo guardamos</h2>
+          <ul>
+            <li>Dados do orçamento, proposta e contrato: até 24 meses após o evento, ou o prazo exigido por lei para documentos fiscais.</li>
+            <li>Restrições alimentares: eliminadas ou anonimizadas cerca de 7 dias após o evento.</li>
+            <li>Dados de medição do Google Analytics: 14 meses.</li>
+          </ul>
+
+          <h2>7. Seus direitos</h2>
+          <p>Você pode pedir confirmação de que tratamos seus dados, acesso, correção, anonimização, portabilidade, informação sobre compartilhamento e exclusão, além de se opor ao tratamento baseado em legítimo interesse. Para isso, fale conosco pelo WhatsApp <a href="https://wa.me/5512997710040">+55 12 99771-0040</a>. Responderemos em até 15 dias.</p>
+
+          <h2>8. Segurança</h2>
+          <p>Mantemos os dados de clientes em acesso restrito e os de saúde separados da operação comercial. Nenhum sistema é totalmente imune a incidentes; se houver risco relevante para você, avisaremos.</p>
+
+          <h2>9. Mudanças</h2>
+          <p>Podemos atualizar esta política. A data no topo mostra a versão vigente.</p>
+        </div>
+      </section>
+    </main>
+${footerHtml({ slug: 'privacidade', h1: 'Política de privacidade' })}
+  </body>
+</html>
+`;
+}
+
 /* ------------------------------------------------------------------ geração */
 for (const n of landings) {
   const dir = path.join(dist, n.slug);
@@ -783,6 +860,9 @@ for (const n of landings) {
 // 404 branded (o Netlify serve dist/404.html automaticamente como página de erro)
 fs.writeFileSync(path.join(dist, '404.html'), page404());
 
+fs.mkdirSync(path.join(dist, 'privacidade'), { recursive: true });
+fs.writeFileSync(path.join(dist, 'privacidade/index.html'), pagePrivacidade());
+
 const catalogo = renderCatalogo(load('experiencias.json'), {
   css: CSS,
   contextos: landings.map((n) => Object.fromEntries(contextoLanding(n))),
@@ -792,7 +872,7 @@ fs.writeFileSync(path.join(dist, 'cardapios/index.html'), catalogo.html);
 fs.writeFileSync(path.join(dist, 'cardapios.md'), catalogo.markdown);
 
 // --- regenera o sitemap (home + todas as landings) ---
-const urls = [`${SITE}/`, ...landings.map((n) => `${SITE}/${n.slug}/`), `${SITE}/cardapios/`];
+const urls = [`${SITE}/`, ...landings.map((n) => `${SITE}/${n.slug}/`), `${SITE}/cardapios/`, `${SITE}/privacidade/`];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls
