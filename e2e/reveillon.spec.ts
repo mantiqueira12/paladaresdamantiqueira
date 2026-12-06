@@ -10,15 +10,15 @@ test('Réveillon abre os três menus e mantém o pedido específico por WhatsApp
     await menu.locator('summary').focus();
     await page.keyboard.press('Enter');
     await expect(menu.locator('.menu-content')).toBeVisible();
-    const link = menu.getByRole('link', { name: `Consultar ${name}` });
-    const href = await link.getAttribute('href');
-    if (!href) throw new Error(`Link ausente em ${name}`);
-    const message = new URL(href).searchParams.get('text') ?? '';
-    expect(message).toContain(name);
-    expect(message).toContain('Réveillon');
-    expect(message).toContain('31/12/2026');
-    expect(message).toContain('10h às 15h');
+    const link = menu.getByRole('link', { name: `Pedir a ${name}` });
+    await expect(link).toHaveAttribute('href', '#pedido');
     expect(await page.locator('.menu-details[open]').count()).toBe(1);
+    await link.click();
+    await expect(page.locator(`input[name="ceia"][value="${id}"]`)).toBeChecked();
+    const previa = page.locator('.previa-texto');
+    await expect(previa).toContainText(`Ceia: ${name}`);
+    await expect(previa).toContainText('Réveillon');
+    await expect(previa).toContainText('31/12/2026, das 10h às 15h');
   }
   await expect(page.locator('#encomendar')).toContainText('27/12/2026');
   await expect(page.locator('#encomendar')).toContainText('saldo pago no dia da entrega');

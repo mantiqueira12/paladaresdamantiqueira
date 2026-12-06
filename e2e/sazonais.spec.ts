@@ -17,14 +17,19 @@ test('Natal abre os três cardápios nativos e preserva WhatsApp, composição e
     await expect(detail).not.toHaveAttribute('open');
     await detail.locator('summary').click();
     await expect(detail).toHaveAttribute('open', '');
-    const link = page.getByRole('link', { name: `Consultar ${name}`, exact: true });
+    const link = page.getByRole('link', { name: `Pedir a ${name}`, exact: true });
     await expect(link).toBeVisible();
-    const message = new URL(await link.getAttribute('href')).searchParams.get('text');
-    expect(message).toContain(name);
-    expect(message).toContain('Natal 2026');
-    expect(message).toContain('24/12');
-    expect(message).toContain('entrega');
+    await expect(link).toHaveAttribute('href', '#pedido');
+    await link.click();
+    await expect(page.locator(`input[name="ceia"][value="${id}"]`)).toBeChecked();
+    await expect(page.locator('.previa-texto')).toContainText(`Ceia: ${name}`);
   }
+  const previa = page.locator('.previa-texto');
+  await expect(previa).toContainText('Natal 2026');
+  await expect(previa).toContainText('24/12');
+  await page.getByRole('button', { name: 'Enviar pedido pelo WhatsApp' }).click();
+  await expect(page.locator('.erro-geral')).toBeVisible();
+  await expect(page.locator('#pedido-adultos')).toBeFocused();
   await page.locator('#classica summary').focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('#classica details')).toHaveAttribute('open', '');
