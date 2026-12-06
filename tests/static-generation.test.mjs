@@ -116,6 +116,8 @@ test('Réveillon oferece as ceias confirmadas, com porções sob medida e sobrem
     assert.ok(links.length === 1 && links[0].includes('Réveillon') && !links[0].includes('___'));
     for (const name of ['Clássica', 'Celebração', 'Reserva da Mantiqueira']) assert.ok(html.includes(`data-nome="${name}"`), name);
     assert.ok(html.includes('data-entrega="31/12/2026, das 10h às 15h"'));
+    assert.doesNotMatch(html, /creme de limão/i);
+    assert.ok(html.includes('<li>Mousse de chocolate</li><li>Torta de limão-siciliano com merengue</li>'));
     assert.match(html, /Ceias de Réveillon.*Campos do Jordão/);
     const schema = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
     assert.equal(schema.find(s => s['@type'] === 'Service').serviceType, 'Ceias de Réveillon por encomenda');
