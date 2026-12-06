@@ -58,9 +58,21 @@ test('Natal apresenta somente encomendas, preserva datas e não publica preços'
     assert.match(html, /pedidos fechados até 10\/12/);
     assert.doesNotMatch(html, /\b\d+\s*(?:kg|g)\s*·|·\s*\d+\s*(?:kg|g)\b/);
     const links = [...html.matchAll(/href="(https:\/\/wa.me\/5512997710040[^\"]*)"/g)].map(m => new URL(m[1].replaceAll('&amp;', '&')).searchParams.get('text'));
-    assert.equal(links.length, 4);
-    assert.ok(links.every(text => text.includes('Meu grupo tem ___ pessoas') && text.includes('A cidade da entrega é ___') && !text.includes('Campos do Jordão /')));
-    for (const menu of ['Clássica', 'Celebração', 'Reserva da Mantiqueira']) assert.ok(links.some(text => text.includes(menu) && text.includes('Natal 2026') && text.includes('24/12') && text.includes('encomenda')), menu);
+    assert.equal(links.length, 1);
+    assert.ok(links[0].includes('Natal') && !links[0].includes('___'));
+    assert.doesNotMatch(html, /creme de limão/i);
+    assert.equal((html.match(/torta de limão-siciliano com merengue/gi) ?? []).length >= 2, true);
+    for (const id of ['classica', 'celebracao', 'reserva']) {
+      assert.ok(html.includes(`href="#pedido" data-ceia="${id}"`), id);
+      assert.ok(html.includes(`name="ceia" value="${id}"`), id);
+    }
+    const form = html.match(/<form class="pedido-form"[^>]*>/)?.[0];
+    assert.ok(form && form.includes('data-entrega="24/12, das 10h às 15h"') && form.includes('data-festa="Natal 2026"'));
+    for (const campo of ['pedido-adultos', 'pedido-criancas', 'pedido-cidade', 'pedido-nome', 'pedido-obs']) assert.ok(html.includes(`id="${campo}"`), campo);
+    assert.ok(html.includes('name="principal-celebracao" value="Salmão assado com crosta de ervas e molho de limão"'));
+    assert.ok(html.includes('name="sobremesa" value="Torta de limão-siciliano com merengue"'));
+    assert.ok(html.includes('<script src="/natal/pedido-ceia.js" defer></script>'));
+    assert.ok(html.indexOf('id="pedido"') < html.indexOf('id="duvidas"'));
     assert.ok(!html.includes('A Paladares tem um cardápio fixo de Natal?'));
   } finally { cleanup(root); }
 });
@@ -101,7 +113,11 @@ test('Réveillon oferece as ceias confirmadas, com porções sob medida e sobrem
     assert.ok(menus.every(Boolean));
     for (const menu of menus.slice(1)) assert.ok(menu.includes('Burrata com pêssegos, presunto de Parma e tomatinhos confitados'));
     const links = [...html.matchAll(/href="(https:\/\/wa.me\/5512997710040[^\"]*)"/g)].map(m => new URL(m[1].replaceAll('&amp;', '&')).searchParams.get('text'));
-    for (const name of ['Clássica', 'Celebração', 'Reserva da Mantiqueira']) assert.ok(links.some(t => t.includes(name) && t.includes('Réveillon') && t.includes('31/12/2026')));
+    assert.ok(links.length === 1 && links[0].includes('Réveillon') && !links[0].includes('___'));
+    for (const name of ['Clássica', 'Celebração', 'Reserva da Mantiqueira']) assert.ok(html.includes(`data-nome="${name}"`), name);
+    assert.ok(html.includes('data-entrega="31/12/2026, das 10h às 15h"'));
+    assert.doesNotMatch(html, /creme de limão/i);
+    assert.ok(html.includes('<li>Mousse de chocolate</li><li>Torta de limão-siciliano com merengue</li>'));
     assert.match(html, /Ceias de Réveillon.*Campos do Jordão/);
     const schema = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
     assert.equal(schema.find(s => s['@type'] === 'Service').serviceType, 'Ceias de Réveillon por encomenda');

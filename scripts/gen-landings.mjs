@@ -576,10 +576,55 @@ function encomendasPage(n) {
     .replace(/<link rel="preload" as="(?:image|font)"[^>]*>/g, '');
   const content = fs.readFileSync(path.join(root, `src/content/${reveillon ? 'reveillon' : 'natal'}.html`), 'utf8');
   const duvidas = faqCeia(n);
-  // As dúvidas entram depois de "Como encomendar", antes do rodapé da página.
-  const corpo = duvidas ? content.replace('<footer>', `${duvidas}<footer>`) : content;
+  // O formulário de pedido fecha o <main>; as dúvidas entram antes do rodapé.
+  const comPedido = content.replace('</main>', `${pedidoCeia(n, content, reveillon)}</main>`);
+  if (comPedido === content) throw new Error(`[gen-landings] </main> não encontrado em ${n.slug}`);
+  const corpo = duvidas ? comPedido.replace('<footer>', `${duvidas}<footer>`) : comPedido;
   if (duvidas && corpo === content) throw new Error(`[gen-landings] rodapé não encontrado em ${n.slug}`);
   return `<!doctype html><html lang="pt-BR"><head>${metadata}${jsonld(n)}</head><body>${corpo}${trackCeiaWhatsApp(n)}</body></html>`;
+}
+
+// Formulário "Monte seu pedido" das ceias. Principais e sobremesas saem do próprio
+// cardápio da página (uma fonte só); o script monta a mensagem completa do WhatsApp.
+const listaDe = (html) => [...html.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+function pedidoCeia(n, content, reveillon) {
+  const menus = ['classica', 'celebracao', 'reserva'].map((id) => {
+    const art = content.match(new RegExp(`<article class="menu" id="${id}">([\\s\\S]*?)</article>`))?.[1];
+    if (!art) throw new Error(`[gen-landings] cardápio ${id} não encontrado em ${n.slug}`);
+    const nome = art.match(/<span class="menu-name">([^<]+)<\/span>/)?.[1];
+    const ul = art.match(/Escolha dois principais<\/h3><ul>([\s\S]*?)<\/ul>/)?.[1];
+    return { id, nome, principais: ul ? listaDe(ul) : [] };
+  });
+  const docesUl = content.match(/<section class="desserts" id="doces">[\s\S]*?<ul>([\s\S]*?)<\/ul>/)?.[1];
+  const entrega = content.match(/Entrega gratuita em Campos do Jordão em <strong>([^<]+)<\/strong>/)?.[1];
+  if (!docesUl || !entrega) throw new Error(`[gen-landings] sobremesas ou entrega não encontradas em ${n.slug}`);
+  const doces = listaDe(docesUl);
+  // Regra exibida na página: Clássica escolhe 1 entre as três primeiras; Celebração 1; Reserva 2.
+  const regras = { classica: { doces: 1, opcoes: 3 }, celebracao: { doces: 1, opcoes: doces.length }, reserva: { doces: 2, opcoes: doces.length } };
+  const festa = reveillon ? 'Réveillon 2026–2027' : 'Natal 2026';
+  const pagina = reveillon ? 'Réveillon' : 'Natal';
+  const check = (name, valor, i) =>
+    `<label class="opcao"><input type="checkbox" name="${name}" value="${esc(valor)}" data-i="${i}"><span>${esc(valor)}</span></label>`;
+  const ceias = menus
+    .map((m) => `<label class="opcao"><input type="radio" name="ceia" value="${m.id}" data-nome="${esc(m.nome)}" required><span>${esc(m.nome)}</span></label>`)
+    .join('');
+  const principais = menus
+    .filter((m) => m.principais.length)
+    .map((m) => `<fieldset class="campo escolhas" data-para="${m.id}" hidden><legend>Escolha 2 principais <span class="regra">(${esc(m.nome)})</span></legend>${m.principais.map((p, i) => check(`principal-${m.id}`, p, i)).join('')}<p class="erro" hidden></p></fieldset>`)
+    .join('');
+  return `<section class="pedido" id="pedido" aria-labelledby="pedido-titulo"><div><h2 id="pedido-titulo">Monte seu pedido</h2><p>Preencha em um minuto. Ao enviar, o WhatsApp abre com a mensagem pronta para o Rafael — você ainda pode revisar antes de mandar.</p><p class="small">Nada é enviado ou guardado pelo site: a mensagem só sai quando você tocar em enviar no WhatsApp.</p></div>
+<form class="pedido-form" novalidate data-festa="${esc(festa)}" data-pagina-nome="${esc(pagina)}" data-entrega="${esc(entrega)}" data-slug="${esc(n.slug)}" data-regras='${JSON.stringify(regras)}'>
+<fieldset class="campo"><legend>Qual ceia?</legend><div class="opcoes-linha">${ceias}<label class="opcao"><input type="radio" name="ceia" value="indeciso" data-nome="Ainda estou decidindo"><span>Ainda estou decidindo</span></label></div><p class="erro" hidden></p></fieldset>
+<div class="campo-grupo"><div class="campo"><label for="pedido-adultos">Adultos</label><input id="pedido-adultos" name="adultos" type="number" inputmode="numeric" min="1" max="200" required><p class="erro" hidden></p></div><div class="campo"><label for="pedido-criancas">Crianças <span class="opcional">(opcional)</span></label><input id="pedido-criancas" name="criancas" type="number" inputmode="numeric" min="0" max="100"></div></div>
+<div class="campo-grupo"><div class="campo"><label for="pedido-cidade">Cidade da entrega</label><input id="pedido-cidade" name="cidade" type="text" list="pedido-cidades" autocomplete="address-level2" required><datalist id="pedido-cidades"><option value="Campos do Jordão"><option value="Santo Antônio do Pinhal"><option value="São Bento do Sapucaí"><option value="São José dos Campos"></datalist><p class="erro" hidden></p></div><div class="campo"><label for="pedido-bairro">Bairro ou condomínio <span class="opcional">(opcional)</span></label><input id="pedido-bairro" name="bairro" type="text" autocomplete="address-level3"></div></div>
+${principais}
+<fieldset class="campo escolhas" data-doces hidden><legend>Sobremesa <span class="regra"></span></legend>${doces.map((d, i) => check('sobremesa', d, i)).join('')}<p class="erro" hidden></p></fieldset>
+<div class="campo"><label for="pedido-obs">Restrições, alergias ou observações <span class="opcional">(opcional)</span></label><textarea id="pedido-obs" name="obs" rows="3"></textarea></div>
+<div class="campo"><label for="pedido-nome">Seu nome</label><input id="pedido-nome" name="nome" type="text" autocomplete="name" required><p class="erro" hidden></p></div>
+<div class="previa" aria-live="polite"><p class="previa-titulo">Sua mensagem</p><pre class="previa-texto"></pre></div>
+<p class="erro-geral" role="alert" hidden></p>
+<button class="button" type="submit">Enviar pedido pelo WhatsApp</button>
+</form></section><script src="/natal/pedido-ceia.js" defer></script>`;
 }
 
 // Mesma fonte do FAQPage: o texto visível e o schema não podem divergir.
