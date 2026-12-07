@@ -1,0 +1,23 @@
+# Cloudflare Pages: mesmos cabeçalhos do netlify.toml (doc 13 §2.6).
+/*
+  Link: </llms.txt>; rel="describedby"
+
+# JS/CSS têm hash no nome; fontes são estáveis: imutáveis por 1 ano.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Imagens podem ser trocadas: 7 dias.
+/portfolio/*
+  Cache-Control: public, max-age=604800
+
+/*.webp
+  Cache-Control: public, max-age=604800
+
+/*.png
+  Cache-Control: public, max-age=604800
+
+/*.jpg
+  Cache-Control: public, max-age=604800
