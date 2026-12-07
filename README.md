@@ -1,6 +1,6 @@
 # Paladares da Mantiqueira — site
 
-Site do chef particular **Rafael Jacob** (Serra da Mantiqueira): landing page React/Vite com SSG (pré-renderização + hidratação) e 14 landings estáticas de SEO, publicado no Netlify em [paladaresdamantiqueira.com.br](https://paladaresdamantiqueira.com.br).
+Site do chef particular **Rafael Jacob** (Serra da Mantiqueira): landing page React/Vite com SSG (pré-renderização + hidratação) e 14 landings estáticas de SEO, publicado no Cloudflare Pages em [paladaresdamantiqueira.com.br](https://paladaresdamantiqueira.com.br).
 
 > **Agentes/colaboradores:** comecem por [`AGENTS.md`](AGENTS.md) e [`STATUS.md`](STATUS.md). O plano de negócio vive em [`docs/`](docs/README.md).
 
@@ -25,4 +25,4 @@ Site do chef particular **Rafael Jacob** (Serra da Mantiqueira): landing page Re
 
 ## Deploy
 
-`git push` na `main` → Netlify roda `npm run build` e publica o `dist/` em produção. Sem passos manuais.
+`git push` na `main` → o Cloudflare Pages (projeto `paladaresdamantiqueira`) roda `npm run build` com `NODE_VERSION=24` e publica o `dist/` em produção. Sem passos manuais. Redirecionamentos e cabeçalhos ficam em `public/_redirects` e `public/_headers`. O DNS do domínio também está na Cloudflare. Até 06/12/2026 o site era hospedado no Netlify.

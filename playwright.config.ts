@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Roda contra o site JÁ CONSTRUÍDO (dist/), igual ao que o Netlify publica.
+// Roda contra o site JÁ CONSTRUÍDO (dist/), igual ao que o Cloudflare Pages publica.
 // Antes: npm run build. Depois: npm run test:e2e
 export default defineConfig({
   testDir: 'e2e',

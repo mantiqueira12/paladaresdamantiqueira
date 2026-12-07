@@ -1,4 +1,4 @@
-# Normaliza fim de linha: LF no repositório (o build do Netlify roda em Linux).
+# Normaliza fim de linha: LF no repositório (o build do Cloudflare Pages roda em Linux).
 * text=auto eol=lf
 
 # Scripts do Windows ficam em CRLF.

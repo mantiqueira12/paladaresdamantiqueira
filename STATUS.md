@@ -125,7 +125,7 @@ Biome + TypeScript, Knip, testes Node/Vitest, Playwright em 1440 px e 390 px, Co
 
 | Ativo | Estado |
 |---|---|
-| Site | `paladaresdamantiqueira.com.br` ativo no Netlify (deploy via git) |
+| Site | `paladaresdamantiqueira.com.br` ativo no Cloudflare Pages desde 07/12/2026 (deploy via git; DNS na Cloudflare) |
 | Landings SEO | 14 páginas (cidades/nichos/sazonais) geradas por `scripts/gen-landings.mjs` |
 | GA4 | Ativo (`G-42VSMJHHFD`); conversão e 7 dimensões personalizadas configuradas, retenção em 14 meses e Search Console vinculado. Confirmar apenas se o IP da regra de tráfego interno é o residencial correto. |
 | Google Business Profile | Verificado, categoria principal "Personal chef service", **1 avaliação**. Descrição, URL com UTM, Monte Verde, opções reais de atendimento, remoção das categorias adicionais antigas e cadastro dos 15 serviços enviados em 2026-07-19; alterações ainda pendentes de revisão/publicação pelo Google. O segundo cadastro foi auditado e está **não visível publicamente**. |

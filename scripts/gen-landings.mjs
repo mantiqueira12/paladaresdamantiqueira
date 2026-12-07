@@ -902,7 +902,7 @@ for (const n of landings) {
   fs.writeFileSync(path.join(dir, 'index.html'), page(n));
 }
 
-// 404 branded (o Netlify serve dist/404.html automaticamente como página de erro)
+// 404 branded (o Cloudflare Pages serve dist/404.html automaticamente como página de erro)
 fs.writeFileSync(path.join(dist, '404.html'), page404());
 
 fs.mkdirSync(path.join(dist, 'privacidade'), { recursive: true });
