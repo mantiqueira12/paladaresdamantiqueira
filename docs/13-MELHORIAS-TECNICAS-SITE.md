@@ -44,7 +44,7 @@ A base é boa (sem overflow horizontal, modais bottom-sheet corretos, scroll loc
 - [x] **2.3 Fontes self-host** (`index.html` + `gen-landings.mjs`): `@fontsource` Inter (300–600) + Playfair (400/700/italic), `font-display:swap`, preload dos 2 woff2 principais — remove o CSS render-blocking do Google Fonts das 15 páginas.
 - [x] **2.4 Imagens: sharp no build + WebP + srcset** (`scripts/gerar-imagens-responsivas.mjs`): variantes 400/800 para portfólio, 500/1000 para o chef e 720/1440 para o hero; `srcset/sizes` na home, modais e landings.
 - [x] **2.5 Unsplash → local** (`src/data/imagens.ts`): baixar as ~10 imagens de produção, otimizar e servir de `public/portfolio/` (elimina dependência externa, `referrerPolicy` e `onError` espalhados).
-- [x] **2.6 Cache headers no `netlify.toml`**: `/assets/*` → `max-age=31536000, immutable`; imagens/fontes → `max-age=604800`.
+- [x] **2.6 Cache headers (hoje em `public/_headers`, no Cloudflare Pages)**: `/assets/*` → `max-age=31536000, immutable`; imagens/fontes → `max-age=604800`.
 - [x] **2.7 Code-splitting** (`src/App.tsx`): **feito via `LazyMotion/m`** (448KB→400KB; gzip 134→120KB). O `React.lazy` dos modais foi **descartado**: ganho marginal (~10KB) e custo real — perde a animação de saída do `AnimatePresence` e complica o SSG.
 - [x] **2.8 Envio do pedido robusto em webview** (`PedidoExperiencia.tsx` ~49–57): botão → `<a href={linkWhatsApp} target="_blank" rel="noopener noreferrer">` com onClick só de analytics + feedback pós-clique ("Seu pedido foi aberto no WhatsApp 💬"). `window.open` falha no navegador embutido do Instagram — **e o tráfego novo virá justamente do IG** (doc 12).
 - [x] **2.9 Logo com `width/height`** (CLS) na home e landings.

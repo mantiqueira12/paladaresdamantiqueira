@@ -229,6 +229,7 @@ Tudo em **Administração ⚙️**:
 - **KPIs:** visitas/dia + origem · páginas mais vistas · **cliques no orçamento** · taxa de conversão.
 
 ### 7.5 Virada para domínio próprio `paladaresdamantiqueira.com.br`
+> **Histórico.** Desde 07/12/2026 o site e o DNS estão na Cloudflare (Cloudflare Pages), e não mais no Netlify.
 > Status: domínio **comprado**, ainda **não ligado** ao Netlify. Fazer NESTA ordem (senão o preview
 > do WhatsApp quebra no intervalo de propagação do DNS):
 1. **Netlify** → Site → *Domain management* → **Add custom domain** → `paladaresdamantiqueira.com.br`.

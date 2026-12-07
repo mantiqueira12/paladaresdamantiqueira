@@ -1,7 +1,7 @@
 name: CI
 
 # Roda em todo Pull Request e em todo push na main.
-# O deploy em si continua sendo do Netlify (deploy contínuo a partir da main).
+# O deploy em si é do Cloudflare Pages (deploy contínuo a partir da main).
 on:
   pull_request:
   push:

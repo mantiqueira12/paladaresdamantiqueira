@@ -1,4 +1,4 @@
-# Cloudflare Pages: mesmos redirecionamentos do netlify.toml.
+# Cloudflare Pages: redirecionamentos 301 de produção.
 /chef-para-casamento-e-mini-wedding-na-serra-da-antiqueira /chef-para-casamento-e-mini-wedding-na-serra-da-mantiqueira/ 301
 /chef-para-casamento-e-mini-wedding-na-serra-da-antiqueira/ /chef-para-casamento-e-mini-wedding-na-serra-da-mantiqueira/ 301
 /chef-particular-santo-antonio-do-pinhal /chef-particular-em-santo-antonio-do-pinhal/ 301

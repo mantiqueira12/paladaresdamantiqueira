@@ -21,7 +21,7 @@ Para rodar localmente: `npm ci`, `npm run check`, `npm run build`, `npx playwrig
 
 - O código está em `src/lib/monitoramento.ts` e só é incluído quando `VITE_SENTRY_DSN` existe no ambiente de build. Na verificação da Issue #2, antes das correções funcionais da Issue #4, sem DSN a saída JavaScript principal tinha 409.297 bytes, SHA-256 `5580aac7fee0c7d02d6f1686052f5d15bab8af89161241107a9b417a8119d9d7`. Esse hash registra a verificação #2; o build #4 tem bundle atualizado.
 - Com DSN, o bootstrap entra no bundle de entrada e carrega o SDK de forma assíncrona, em um chunk separado, quando o navegador fica ocioso. `sendDefaultPii` está desligado, tracing está desativado, não há Replay e `beforeSend` remove IP e cabeçalhos de cookies. A opção foi exercitada com DSN fictício; nenhum serviço externo foi ativado nem recebeu eventos.
-- Para ligar: criar conta gratuita em sentry.io → projeto "Browser JavaScript" → copiar o DSN → Netlify › Site settings › Environment variables › `VITE_SENTRY_DSN` → novo deploy. **Depende do Rafael** (conta e painel).
+- Para ligar: criar conta gratuita em sentry.io → projeto "Browser JavaScript" → copiar o DSN → Cloudflare › Workers & Pages › `paladaresdamantiqueira` › Settings › Variables and Secrets › `VITE_SENTRY_DSN` → novo deploy. **Depende do Rafael** (conta e painel).
 - Antes de ligar, avaliar se a política de privacidade do site precisa mencionar o serviço (LGPD).
 
 ## Issue #4 — correções de acessibilidade e dependências

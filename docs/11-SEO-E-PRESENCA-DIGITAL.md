@@ -199,7 +199,7 @@ O site tem uma base técnica de SEO acima da média para uma landing (meta tags,
 - **E2** Catálogo como dado estruturado — em 2026-07-19 o `OfferCatalog` passou a descrever somente nome, porta e promessa visíveis nos cards. Cardápios completos deixam de ser marcados enquanto viverem apenas em modal; voltarão ao schema quando tiverem HTML/página pública própria.
 - Limpeza de posicionamento: removido o termo commodity **"buffet"** das fichas (regra do `LEIA-ME.md`).
 
-**Deploy:** `npm run build` (cliente → SSR → prerender) e `scripts/zip-dist.ps1` → `paladares-da-mantiqueira-site.zip` (barras normais, p/ Netlify).
+**Deploy:** `npm run build` (cliente → SSR → prerender). Desde 07/12/2026 o Cloudflare Pages publica automaticamente a cada push na `main`. O zip manual do Netlify foi aposentado.
 
 **Nota de sincronização:** B1 (páginas por cidade), B2 (landings sazonais), B3 (bodas/pedido + B2B pousadas) e A6 (sitemap multi-URL) estão implementados — `scripts/gen-landings.mjs` gera 14 landings + home, totalizando 15 URLs no sitemap. Em 2026-07-19, cada landing passou a mostrar apenas 5 links relacionados + o retorno ao catálogo, em vez da malha todos-para-todos.
 
