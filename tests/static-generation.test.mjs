@@ -55,7 +55,7 @@ test('Natal apresenta somente encomendas, preserva datas e não publica preços'
     assert.match(html, /Duas sobremesas incluídas/);
     assert.match(html, /torta de três chocolates com avelãs pode ser encomendada à parte/i);
     assert.match(html, /porções calculadas para o seu grupo/);
-    assert.match(html, /pedidos fechados até 10\/12/);
+    assert.match(html, /pedidos fechados até 15\/12/);
     assert.doesNotMatch(html, /\b\d+\s*(?:kg|g)\s*·|·\s*\d+\s*(?:kg|g)\b/);
     const links = [...html.matchAll(/href="(https:\/\/wa.me\/5512997710040[^\"]*)"/g)].map(m => new URL(m[1].replaceAll('&amp;', '&')).searchParams.get('text'));
     assert.equal(links.length, 1);
@@ -100,7 +100,7 @@ test('Réveillon oferece as ceias confirmadas, com porções sob medida e sobrem
     const result = runGenerator(root);
     assert.equal(result.status, 0, result.stderr);
     const html = fs.readFileSync(path.join(root, 'dist', 'jantar-de-reveillon-na-serra-da-mantiqueira', 'index.html'), 'utf8');
-    for (const text of ['27/12/2026', '31/12/2026', '10h às 15h', 'Entrega gratuita em Campos do Jordão', 'id="encomendar"', 'Costelinha assada ao barbecue de romã', 'açafrão em pistilos', 'panko', 'Waldorf', 'pistache e mel trufado', 'Bacalhau confitado', 'porções calculadas para o seu grupo', 'pedidos fechados até 10/12']) assert.ok(html.includes(text), text);
+    for (const text of ['27/12/2026', '31/12/2026', '10h às 15h', 'Entrega gratuita em Campos do Jordão', 'id="encomendar"', 'Costelinha assada ao barbecue de romã', 'açafrão em pistilos', 'panko', 'Waldorf', 'pistache e mel trufado', 'Bacalhau confitado', 'porções calculadas para o seu grupo', 'Cortesia especial para pedidos de Réveillon fechados até 15/12']) assert.ok(html.includes(text), text);
     assert.doesNotMatch(html, /R\$|4–6 pessoas|6–8 pessoas|8–10 pessoas|24\/12|20\/12|chef-em-casa|cardápio não é fechado/i);
     assert.doesNotMatch(html, /Trifle|Floresta Negra|três chocolates|Sobremesas à parte|750 g de cada|1 kg de cada/i);
     assert.match(html, /Pudim de leite condensado com baunilha/);
