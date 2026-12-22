@@ -27,13 +27,12 @@ test('Réveillon abre os três menus e mantém o pedido específico por WhatsApp
   expect(overflow).toBe(false);
 });
 
-test('campanha da home dá acesso às duas ceias e preserva o Natal', async ({ page }) => {
+test('campanha da home avisa o Natal esgotado e dá acesso ao Réveillon', async ({ page }) => {
   await page.goto('/');
   const campaign = page.getByRole('complementary', { name: 'Campanha em destaque' });
-  await expect(campaign.getByRole('link', { name: 'Ver ceias de Natal' })).toHaveAttribute('href', '/jantar-de-natal-na-serra-da-mantiqueira/#menus');
+  await expect(campaign).toContainText('Ceias de Natal esgotadas');
   await campaign.getByRole('link', { name: 'Ver ceias de Réveillon' }).click();
   await expect(page).toHaveURL(/jantar-de-reveillon-na-serra-da-mantiqueira\/#menus/);
   await page.goto('/jantar-de-natal-na-serra-da-mantiqueira/');
-  await expect(page.locator('#encomendar')).toContainText('20/12/2026');
   await expect(page.locator('#encomendar')).toContainText('24/12');
 });

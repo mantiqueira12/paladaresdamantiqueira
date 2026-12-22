@@ -51,7 +51,7 @@ test('FAQ das landings mantém pergunta acessível, estado nativo e indicador de
       expect(html).toContain('FAQPage');
       const secao = html.match(/<section class="faq-ceia" id="duvidas"[\s\S]*?<\/section>/)?.[0] ?? '';
       const duvidas = secao.match(/<summary>/g) ?? [];
-      expect(duvidas.length, path).toBeGreaterThanOrEqual(5);
+      expect(duvidas.length, path).toBeGreaterThanOrEqual(path.includes('natal') ? 3 : 5);
       expect(secao.match(/class="faq-indicator" aria-hidden="true"/g) ?? [], path).toHaveLength(duvidas.length);
       continue;
     }

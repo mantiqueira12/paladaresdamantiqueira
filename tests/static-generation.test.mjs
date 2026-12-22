@@ -39,41 +39,15 @@ function cleanup(root) {
   fs.rmSync(root, { recursive: true, force: true });
 }
 
-test('Natal apresenta somente encomendas, preserva datas e não publica preços', () => {
+test('Natal esgotado agradece, mostra os cardápios e não recebe pedidos', () => {
   const root = fixture();
   try {
     const result = runGenerator(root);
     assert.equal(result.status, 0, result.stderr);
     const html = fs.readFileSync(path.join(root, 'dist', 'jantar-de-natal-na-serra-da-mantiqueira', 'index.html'), 'utf8');
-    for (const text of ['20/12/2026', '24/12/2026', '10h às 15h', 'Entrega gratuita em Campos do Jordão', 'Seleção de frios', 'embalagens descartáveis', 'prontos para aquecer', 'id="encomendar"']) assert.ok(html.includes(text), text);
-    assert.doesNotMatch(html, /R\$|Pedra de frios|noindex|retirada/i);
-    assert.doesNotMatch(html, /chef-em-casa|Prefere um chef|consulte também a experiência com chef|Chef particular\/Personal chef/);
-    assert.doesNotMatch(html, /ceia completa|Sobremesas não incluídas|(?:4–6|6–8|8–10) pessoas/i);
-    assert.ok(html.includes('saldo pago no dia da entrega.'));
-    assert.ok(html.includes('mesa posta e serviço no local, consulte disponibilidade e valores.'));
-    assert.equal((html.match(/Uma sobremesa incluída/g) ?? []).length, 2);
-    assert.match(html, /Duas sobremesas incluídas/);
-    assert.match(html, /torta de três chocolates com avelãs pode ser encomendada à parte/i);
-    assert.match(html, /porções calculadas para o seu grupo/);
-    assert.match(html, /pedidos fechados até 15\/12/);
-    assert.doesNotMatch(html, /\b\d+\s*(?:kg|g)\s*·|·\s*\d+\s*(?:kg|g)\b/);
-    const links = [...html.matchAll(/href="(https:\/\/wa.me\/5512997710040[^\"]*)"/g)].map(m => new URL(m[1].replaceAll('&amp;', '&')).searchParams.get('text'));
-    assert.equal(links.length, 1);
-    assert.ok(links[0].includes('Natal') && !links[0].includes('___'));
-    assert.doesNotMatch(html, /creme de limão/i);
-    assert.equal((html.match(/torta de limão-siciliano com merengue/gi) ?? []).length >= 2, true);
-    for (const id of ['classica', 'celebracao', 'reserva']) {
-      assert.ok(html.includes(`href="#pedido" data-ceia="${id}"`), id);
-      assert.ok(html.includes(`name="ceia" value="${id}"`), id);
-    }
-    const form = html.match(/<form class="pedido-form"[^>]*>/)?.[0];
-    assert.ok(form && form.includes('data-entrega="24/12, das 10h às 15h"') && form.includes('data-festa="Natal 2026"'));
-    for (const campo of ['pedido-adultos', 'pedido-criancas', 'pedido-cidade', 'pedido-nome', 'pedido-obs']) assert.ok(html.includes(`id="${campo}"`), campo);
-    assert.ok(html.includes('name="principal-celebracao" value="Salmão assado com crosta de ervas e molho de limão"'));
-    assert.ok(html.includes('name="sobremesa" value="Torta de limão-siciliano com merengue"'));
-    assert.ok(html.includes('<script src="/natal/pedido-ceia.js" defer></script>'));
-    assert.ok(html.indexOf('id="pedido"') < html.indexOf('id="duvidas"'));
-    assert.ok(!html.includes('A Paladares tem um cardápio fixo de Natal?'));
+    for (const text of ['Ceias de Natal 2026 esgotadas', 'Obrigado', 'jantar-de-reveillon-na-serra-da-mantiqueira/#menus', 'https://schema.org/SoldOut', 'Seleção de frios']) assert.ok(html.includes(text), text);
+    assert.doesNotMatch(html, /R\$|noindex|Pedidos até 20\/12|até 15\/12/i);
+    assert.ok(!html.includes('<form') && !html.includes('href="#pedido"') && !html.includes('pedido-ceia.js'));
   } finally { cleanup(root); }
 });
 
@@ -87,7 +61,7 @@ test('Natal preserva identidade, campanha e arquivos LLM idênticos', () => {
     assert.doesNotMatch(html, /Imagem conceitual/);
     assert.doesNotMatch(html, /chef-em-casa|Registro real de Origens da Serra/);
     assert.equal(fs.readFileSync(path.join(root, 'dist', 'llm.txt'), 'utf8'), fs.readFileSync(path.join(root, 'dist', 'llms.txt'), 'utf8'));
-    assert.match(fs.readFileSync(path.join(root, 'dist', 'llms.txt'), 'utf8'), /Ceias de Natal 2026 por encomenda/);
+    assert.match(fs.readFileSync(path.join(root, 'dist', 'llms.txt'), 'utf8'), /Ceias de Natal 2026: esgotadas/);
     assert.match(fs.readFileSync(path.join(root, 'dist', 'sitemap.xml'), 'utf8'), /jantar-de-natal-na-serra-da-mantiqueira/);
   } finally {
     cleanup(root);
@@ -100,7 +74,7 @@ test('Réveillon oferece as ceias confirmadas, com porções sob medida e sobrem
     const result = runGenerator(root);
     assert.equal(result.status, 0, result.stderr);
     const html = fs.readFileSync(path.join(root, 'dist', 'jantar-de-reveillon-na-serra-da-mantiqueira', 'index.html'), 'utf8');
-    for (const text of ['27/12/2026', '31/12/2026', '10h às 15h', 'Entrega gratuita em Campos do Jordão', 'id="encomendar"', 'Costelinha assada ao barbecue de romã', 'açafrão em pistilos', 'panko', 'Waldorf', 'pistache e mel trufado', 'Bacalhau confitado', 'porções calculadas para o seu grupo', 'Cortesia especial para pedidos de Réveillon fechados até 15/12']) assert.ok(html.includes(text), text);
+    for (const text of ['27/12/2026', '31/12/2026', '10h às 15h', 'Entrega gratuita em Campos do Jordão', 'id="encomendar"', 'Costelinha assada ao barbecue de romã', 'açafrão em pistilos', 'panko', 'Waldorf', 'pistache e mel trufado', 'Bacalhau confitado', 'porções calculadas para o seu grupo', 'pedidos até 27/12 ou até esgotar']) assert.ok(html.includes(text), text);
     assert.doesNotMatch(html, /R\$|4–6 pessoas|6–8 pessoas|8–10 pessoas|24\/12|20\/12|chef-em-casa|cardápio não é fechado/i);
     assert.doesNotMatch(html, /Trifle|Floresta Negra|três chocolates|Sobremesas à parte|750 g de cada|1 kg de cada/i);
     assert.match(html, /Pudim de leite condensado com baunilha/);
@@ -165,7 +139,7 @@ test('ceias mostram dúvidas próprias visíveis, iguais ao FAQPage, sem pergunt
     assert.equal(result.status, 0, result.stderr);
     const sazonais = JSON.parse(fs.readFileSync(path.join(root, 'src', 'data', 'sazonais.json'), 'utf8'));
     for (const landing of sazonais.filter(n => n.encomendasNatal || n.encomendasReveillon)) {
-      assert.ok(landing.faq.length >= 5, landing.slug);
+      assert.ok(landing.faq.length >= (landing.esgotada ? 3 : 5), landing.slug);
       const html = fs.readFileSync(path.join(root, 'dist', landing.slug, 'index.html'), 'utf8');
       const secao = html.match(/<section class="faq-ceia" id="duvidas"[\s\S]*?<\/section>/)?.[0];
       assert.ok(secao, landing.slug);
@@ -214,7 +188,7 @@ test('ceias medem o clique no WhatsApp como solicitar_orcamento, sem enviar o te
   try {
     const result = runGenerator(root);
     assert.equal(result.status, 0, result.stderr);
-    for (const slug of ['jantar-de-natal-na-serra-da-mantiqueira', 'jantar-de-reveillon-na-serra-da-mantiqueira']) {
+    for (const slug of ['jantar-de-reveillon-na-serra-da-mantiqueira']) {
       const html = fs.readFileSync(path.join(root, 'dist', slug, 'index.html'), 'utf8');
       const script = html.match(/<script>(document\.addEventListener\('click'[\s\S]*?)<\/script>/)?.[1];
       assert.ok(script, slug);

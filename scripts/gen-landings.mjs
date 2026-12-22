@@ -253,6 +253,7 @@ function jsonld(n) {
             name: `Ceias de ${festa} por encomenda`,
             itemListElement: ['Clássica', 'Celebração', 'Reserva da Mantiqueira'].map((menu) => ({
               '@type': 'Offer',
+              ...(n.esgotada ? { availability: 'https://schema.org/SoldOut' } : {}),
               itemOffered: { '@type': 'Service', name: `Ceia de ${festa} ${menu}` },
             })),
           },
@@ -577,11 +578,11 @@ function encomendasPage(n) {
   const content = fs.readFileSync(path.join(root, `src/content/${reveillon ? 'reveillon' : 'natal'}.html`), 'utf8');
   const duvidas = faqCeia(n);
   // O formulário de pedido fecha o <main>; as dúvidas entram antes do rodapé.
-  const comPedido = content.replace('</main>', `${pedidoCeia(n, content, reveillon)}</main>`);
-  if (comPedido === content) throw new Error(`[gen-landings] </main> não encontrado em ${n.slug}`);
+  const comPedido = n.esgotada ? content : content.replace('</main>', `${pedidoCeia(n, content, reveillon)}</main>`);
+  if (!n.esgotada && comPedido === content) throw new Error(`[gen-landings] </main> não encontrado em ${n.slug}`);
   const corpo = duvidas ? comPedido.replace('<footer>', `${duvidas}<footer>`) : comPedido;
   if (duvidas && corpo === content) throw new Error(`[gen-landings] rodapé não encontrado em ${n.slug}`);
-  return `<!doctype html><html lang="pt-BR"><head>${metadata}${jsonld(n)}</head><body>${corpo}${trackCeiaWhatsApp(n)}</body></html>`;
+  return `<!doctype html><html lang="pt-BR"><head>${metadata}${jsonld(n)}</head><body>${corpo}${n.esgotada ? '' : trackCeiaWhatsApp(n)}</body></html>`;
 }
 
 // Formulário "Monte seu pedido" das ceias. Principais e sobremesas saem do próprio

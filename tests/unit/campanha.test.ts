@@ -8,11 +8,11 @@ describe('campanha editorial', () => {
   it('pode ser retirada sem deixar uma janela ou aviso vazio', () => {
     expect(renderToStaticMarkup(createElement(CampaignNotice, { campanha: { ...campanha, ativa: false } }))).toBe('');
   });
-  it('permite acessar Natal e Réveillon a partir da campanha na home', () => {
+  it('avisa o Natal esgotado e leva ao Réveillon', () => {
     const html = renderToStaticMarkup(createElement(CampaignNotice));
-    expect(html).toContain('/jantar-de-natal-na-serra-da-mantiqueira/#menus');
+    expect(html).toContain('Ceias de Natal esgotadas');
+    expect(html).not.toContain('Ver ceias de Natal');
     expect(html).toContain('/jantar-de-reveillon-na-serra-da-mantiqueira/#menus');
-    expect(html).toContain('20/12');
     expect(html).toContain('27/12');
   });
 });
