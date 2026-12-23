@@ -11,13 +11,13 @@ export default function CampaignNotice({ campanha = campanhaAtual }: { campanha?
           <h2>{campanha.titulo}</h2>
           <p>{campanha.descricao}</p>
         </div>
-        {campanha.acao && campanha.href && <div className="campaign-notice-action">
+        <div className="campaign-notice-action">
           <a href={campanha.href}>{campanha.acao}<ArrowRight size={17} aria-hidden="true" /></a>
           {campanha.segundaAcao && campanha.segundoHref && (
             <a href={campanha.segundoHref}>{campanha.segundaAcao}<ArrowRight size={17} aria-hidden="true" /></a>
           )}
-          {campanha.prazo && <p>{campanha.prazo}</p>}
-        </div>}
+          <p>{campanha.prazo}</p>
+        </div>
       </div>
     </aside>
   );

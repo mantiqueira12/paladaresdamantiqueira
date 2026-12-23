@@ -45,7 +45,7 @@ test('Natal esgotado agradece, mostra os cardápios e não recebe pedidos', () =
     const result = runGenerator(root);
     assert.equal(result.status, 0, result.stderr);
     const html = fs.readFileSync(path.join(root, 'dist', 'jantar-de-natal-na-serra-da-mantiqueira', 'index.html'), 'utf8');
-    for (const text of ['Ceias de Natal 2026 esgotadas', 'Obrigado', 'https://schema.org/SoldOut', 'Seleção de frios']) assert.ok(html.includes(text), text);
+    for (const text of ['Ceias de Natal 2026 esgotadas', 'Obrigado', 'jantar-de-reveillon-na-serra-da-mantiqueira/#menus', 'https://schema.org/SoldOut', 'Seleção de frios']) assert.ok(html.includes(text), text);
     assert.doesNotMatch(html, /R\$|noindex|Pedidos até 20\/12|até 15\/12/i);
     assert.ok(!html.includes('<form') && !html.includes('href="#pedido"') && !html.includes('pedido-ceia.js'));
   } finally { cleanup(root); }

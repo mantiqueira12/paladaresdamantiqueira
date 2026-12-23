@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('Natal esgotado agradece, mostra os cardápios e não recebe pedidos', async ({ page }) => {
+test('Natal esgotado agradece, leva ao Réveillon e não recebe pedidos', async ({ page }) => {
   await page.route('**/*', route => ['localhost', '127.0.0.1'].includes(new URL(route.request().url()).hostname) ? route.continue() : route.abort());
   await page.goto('/jantar-de-natal-na-serra-da-mantiqueira/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('esgotadas');
@@ -13,17 +13,18 @@ test('Natal esgotado agradece, mostra os cardápios e não recebe pedidos', asyn
   await expect(page.locator('#classica details')).toHaveAttribute('open', '');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   await page.locator('.opening-button').click();
-  await expect(page).toHaveURL(/jantar-de-natal-na-serra-da-mantiqueira\/#menus$/);
+  await expect(page).toHaveURL(/jantar-de-reveillon-na-serra-da-mantiqueira\/#menus$/);
 });
 
-test('Destaque na home agradece e a abertura usa foto ampla com enquadramento próximo', async ({ page }) => {
+test('Destaque na home leva ao Réveillon e a abertura usa foto ampla com enquadramento próximo', async ({ page }) => {
   await page.route('**/*', route => ['localhost', '127.0.0.1'].includes(new URL(route.request().url()).hostname) ? route.continue() : route.abort());
   await page.goto('/');
   const campaign = page.getByRole('complementary', { name: 'Campanha em destaque' });
   await expect(campaign).toBeVisible();
   expect(await campaign.evaluate(element => element.getBoundingClientRect().top < innerHeight / 2)).toBe(true);
   await expect(campaign).toContainText('Ceias de Natal esgotadas');
-  await expect(campaign.getByRole('link')).toHaveCount(0);
+  await campaign.getByRole('link', { name: 'Ver ceias de Réveillon' }).click();
+  await expect(page).toHaveURL(/jantar-de-reveillon-na-serra-da-mantiqueira\/#menus$/);
   await page.goto('/jantar-de-natal-na-serra-da-mantiqueira/');
   await expect(page.locator('#chef-em-casa')).toHaveCount(0);
   const image = page.locator('.natal-opening img');
