@@ -1,11 +1,11 @@
 {
-  "ativa": false,
+  "ativa": true,
   "id": "festas-2026",
-  "titulo": "Réveillon com vagas encerradas",
-  "descricao": "A agenda de ceias de 31 de dezembro está completa.",
-  "prazo": "",
-  "acao": "Ver informações da ceia",
-  "href": "/jantar-de-reveillon-na-serra-da-mantiqueira/",
+  "titulo": "Últimas vagas para o Réveillon",
+  "descricao": "Três ceias para receber o novo ano em Campos do Jordão, com entrega em 31 de dezembro.",
+  "prazo": "Pedidos até 27/12 ou até esgotar.",
+  "acao": "Ver ceias de Réveillon",
+  "href": "/jantar-de-reveillon-na-serra-da-mantiqueira/#menus",
   "segundaAcao": "",
   "segundoHref": ""
 }

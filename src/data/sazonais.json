@@ -27,37 +27,40 @@
   },
   {
     "slug": "jantar-de-reveillon-na-serra-da-mantiqueira",
-    "title": "Ceias de Réveillon em Campos do Jordão — vagas encerradas | Paladares",
-    "description": "As vagas para as ceias de Réveillon 2026–2027 em Campos do Jordão estão encerradas. Consulte os cardápios e as informações de entrega para pedidos confirmados.",
-    "h1": "Ceias de Réveillon com vagas encerradas.",
+    "title": "Ceias de Réveillon em Campos do Jordão — últimas vagas | Paladares",
+    "description": "Últimas vagas para as ceias de Réveillon 2026–2027 em Campos do Jordão. Escolha seu cardápio e consulte o chef até 27/12 ou até esgotar. Entregas em 31/12.",
+    "h1": "Ceia de Réveillon em Campos do Jordão: últimas vagas.",
     "faq": [
       {
-        "pergunta": "Ainda dá para encomendar a ceia de Réveillon?",
-        "resposta": "As vagas para 31/12/2026 estão encerradas. A agenda da nossa cozinha está completa."
+        "pergunta": "Onde passar o Réveillon em Campos do Jordão com uma ceia pronta no chalé?",
+        "resposta": "A ceia de Réveillon da Paladares chega pronta à casa ou ao chalé onde você está em Campos do Jordão, em 31/12/2026, das 10h às 15h, com entrega gratuita. Os preparos quentes vêm prontos para aquecer: você recebe o ano novo à sua mesa, sem reservar restaurante nem hotel."
       },
       {
-        "pergunta": "Quando chega a minha ceia confirmada?",
-        "resposta": "A janela de entrega em Campos do Jordão é 31/12/2026, das 10h às 15h. Se combinou detalhes específicos, consulte sua confirmação."
+        "pergunta": "Até quando posso encomendar a ceia de Réveillon?",
+        "resposta": "Restam as últimas vagas. Os pedidos vão até 27/12/2026 ou até esgotar. Informe pelo WhatsApp o número de convidados, a cidade e a ceia que deseja."
       },
       {
-        "pergunta": "Como falo sobre o meu pedido?",
-        "resposta": "Use o contato de atendimento desta página para falar com Rafael sobre uma encomenda já confirmada."
+        "pergunta": "Para quantas pessoas é a ceia de Réveillon?",
+        "resposta": "Cada ceia é calculada para o tamanho do seu grupo. Você informa quantas pessoas vão à mesa e Rafael envia a proposta com as quantidades e o valor de cada preparo."
       },
       {
-        "pergunta": "Como recebo os preparos quentes?",
-        "resposta": "Os preparos quentes chegam prontos para aquecer."
+        "pergunta": "A ceia de Réveillon inclui sobremesa?",
+        "resposta": "Sim. A Clássica e a Celebração incluem uma sobremesa à escolha, e a Reserva da Mantiqueira inclui duas, entre pudim, mousse, torta de limão-siciliano com merengue, pavlova e cheesecake."
       },
       {
-        "pergunta": "Onde confiro o cardápio?",
-        "resposta": "As três ceias e a seleção de sobremesas desta edição seguem disponíveis para consulta nesta página."
+        "pergunta": "Como a ceia é entregue e como funciona o pagamento?",
+        "resposta": "A ceia chega em embalagens descartáveis, com os preparos quentes prontos para aquecer. O pagamento é de 50% de sinal via Pix para confirmar o pedido, e o saldo é pago no dia da entrega."
+      },
+      {
+        "pergunta": "Vocês entregam a ceia fora de Campos do Jordão?",
+        "resposta": "A entrega gratuita é em Campos do Jordão. Para outras cidades da serra, consulte pelo WhatsApp a viabilidade e a taxa de entrega antes de fechar o pedido."
       }
     ],
     "serviceName": "Ceias de Réveillon por encomenda em Campos do Jordão",
     "breadcrumb": "Réveillon na serra",
     "chip": "Réveillon na serra",
     "encomendasReveillon": true,
-    "serviceType": "Ceias de Réveillon por encomenda",
-    "esgotada": true
+    "serviceType": "Ceias de Réveillon por encomenda"
   },
   {
     "slug": "jantar-de-inverno-e-fondue-na-serra-da-mantiqueira",

@@ -253,7 +253,7 @@ function jsonld(n) {
             name: `Ceias de ${festa} por encomenda`,
             itemListElement: ['Clássica', 'Celebração', 'Reserva da Mantiqueira'].map((menu) => ({
               '@type': 'Offer',
-              ...(n.esgotada ? { availability: 'https://schema.org/SoldOut' } : {}),
+              availability: n.esgotada ? 'https://schema.org/SoldOut' : 'https://schema.org/LimitedAvailability',
               itemOffered: { '@type': 'Service', name: `Ceia de ${festa} ${menu}` },
             })),
           },
