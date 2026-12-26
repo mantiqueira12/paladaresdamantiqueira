@@ -8,11 +8,9 @@ describe('campanha editorial', () => {
   it('pode ser retirada sem deixar uma janela ou aviso vazio', () => {
     expect(renderToStaticMarkup(createElement(CampaignNotice, { campanha: { ...campanha, ativa: false } }))).toBe('');
   });
-  it('anuncia as últimas vagas de Réveillon', () => {
+  it('avisa que o Réveillon esgotou, sem chamar para o pedido', () => {
     const html = renderToStaticMarkup(createElement(CampaignNotice));
-    expect(html).toContain('Últimas vagas para o Réveillon');
-    expect(html).not.toContain('Ver ceias de Natal');
-    expect(html).toContain('/jantar-de-reveillon-na-serra-da-mantiqueira/#menus');
-    expect(html).toContain('27/12');
+    expect(html).toContain('Ceias de Réveillon esgotadas');
+    expect(html).not.toMatch(/<a |últimas vagas|27\/12/i);
   });
 });
