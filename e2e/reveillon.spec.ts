@@ -27,10 +27,10 @@ test('Réveillon abre os três menus e mantém o pedido específico por WhatsApp
   expect(overflow).toBe(false);
 });
 
-test('campanha da home avisa o Natal esgotado e dá acesso ao Réveillon', async ({ page }) => {
+test('campanha da home anuncia as últimas vagas e dá acesso ao Réveillon', async ({ page }) => {
   await page.goto('/');
   const campaign = page.getByRole('complementary', { name: 'Campanha em destaque' });
-  await expect(campaign).toContainText('Ceias de Natal esgotadas');
+  await expect(campaign).toContainText('Últimas vagas para o Réveillon');
   await campaign.getByRole('link', { name: 'Ver ceias de Réveillon' }).click();
   await expect(page).toHaveURL(/jantar-de-reveillon-na-serra-da-mantiqueira\/#menus/);
   await page.goto('/jantar-de-natal-na-serra-da-mantiqueira/');

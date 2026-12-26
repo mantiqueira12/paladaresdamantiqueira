@@ -45,7 +45,7 @@ test('Natal esgotado agradece, mostra os cardápios e não recebe pedidos', () =
     const result = runGenerator(root);
     assert.equal(result.status, 0, result.stderr);
     const html = fs.readFileSync(path.join(root, 'dist', 'jantar-de-natal-na-serra-da-mantiqueira', 'index.html'), 'utf8');
-    for (const text of ['Ceias de Natal 2026 esgotadas', 'Obrigado', 'jantar-de-reveillon-na-serra-da-mantiqueira/#menus', 'https://schema.org/SoldOut', 'Seleção de frios']) assert.ok(html.includes(text), text);
+    for (const text of ['Ceias de Natal 2026 esgotadas', 'Obrigado', 'Rever os cardápios', 'https://schema.org/SoldOut', 'Seleção de frios']) assert.ok(html.includes(text), text);
     assert.doesNotMatch(html, /R\$|noindex|Pedidos até 20\/12|até 15\/12/i);
     assert.ok(!html.includes('<form') && !html.includes('href="#pedido"') && !html.includes('pedido-ceia.js'));
   } finally { cleanup(root); }
@@ -74,7 +74,7 @@ test('Réveillon oferece as ceias confirmadas, com porções sob medida e sobrem
     const result = runGenerator(root);
     assert.equal(result.status, 0, result.stderr);
     const html = fs.readFileSync(path.join(root, 'dist', 'jantar-de-reveillon-na-serra-da-mantiqueira', 'index.html'), 'utf8');
-    for (const text of ['27/12/2026', '31/12/2026', '10h às 15h', 'Entrega gratuita em Campos do Jordão', 'id="encomendar"', 'Costelinha assada ao barbecue de romã', 'açafrão em pistilos', 'panko', 'Waldorf', 'pistache e mel trufado', 'Bacalhau confitado', 'porções calculadas para o seu grupo', 'pedidos até 27/12 ou até esgotar']) assert.ok(html.includes(text), text);
+    for (const text of ['27/12/2026', '31/12/2026', '10h às 15h', 'Entrega gratuita em Campos do Jordão', 'id="encomendar"', 'Costelinha assada ao barbecue de romã', 'açafrão em pistilos', 'panko', 'Waldorf', 'pistache e mel trufado', 'Bacalhau confitado', 'porções calculadas para o seu grupo', 'pedidos até 27/12 ou até esgotar', 'últimas vagas', 'https://schema.org/LimitedAvailability']) assert.ok(html.includes(text), text);
     assert.doesNotMatch(html, /R\$|4–6 pessoas|6–8 pessoas|8–10 pessoas|24\/12|20\/12|chef-em-casa|cardápio não é fechado/i);
     assert.doesNotMatch(html, /Trifle|Floresta Negra|três chocolates|Sobremesas à parte|750 g de cada|1 kg de cada/i);
     assert.match(html, /Pudim de leite condensado com baunilha/);
