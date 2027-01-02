@@ -8,9 +8,8 @@ describe('campanha editorial', () => {
   it('pode ser retirada sem deixar uma janela ou aviso vazio', () => {
     expect(renderToStaticMarkup(createElement(CampaignNotice, { campanha: { ...campanha, ativa: false } }))).toBe('');
   });
-  it('avisa que o Réveillon esgotou, sem chamar para o pedido', () => {
-    const html = renderToStaticMarkup(createElement(CampaignNotice));
-    expect(html).toContain('Ceias de Réveillon esgotadas');
-    expect(html).not.toMatch(/<a |últimas vagas|27\/12/i);
+  it('está desligada depois das festas', () => {
+    expect(campanha.ativa).toBe(false);
+    expect(renderToStaticMarkup(createElement(CampaignNotice))).toBe('');
   });
 });

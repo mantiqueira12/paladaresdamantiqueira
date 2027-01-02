@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 
-test('Natal esgotado agradece, preserva os menus e encerra pedidos', async ({ page }) => {
+test('Natal encerrado agradece, preserva os menus e encerra pedidos', async ({ page }) => {
   await page.route('**/*', route => ['localhost', '127.0.0.1'].includes(new URL(route.request().url()).hostname) ? route.continue() : route.abort());
   await page.goto('/jantar-de-natal-na-serra-da-mantiqueira/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('esgotadas');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('As ceias de Natal 2026');
   await expect(page.locator('body')).not.toContainText('R$');
   await expect(page.locator('body')).not.toContainText('Pedidos até 20/12');
   await expect(page.locator('form')).toHaveCount(0);
@@ -36,5 +36,5 @@ test('Abertura do arquivo de Natal mantém foto ampla e acesso aos cardápios', 
   await page.locator('#classica .inclusion a').click();
   await expect(page).toHaveURL(/#doces$/);
   await expect(page.locator('#doces')).toContainText('Fernanda Marton');
-  await expect(page.locator('#doces')).toContainText('O trifle tem apresentação única');
+  await expect(page.locator('#doces')).toContainText('O trifle teve apresentação única');
 });
