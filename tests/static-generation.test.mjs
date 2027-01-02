@@ -39,13 +39,13 @@ function cleanup(root) {
   fs.rmSync(root, { recursive: true, force: true });
 }
 
-test('Natal esgotado agradece, mostra os cardápios e não recebe pedidos', () => {
+test('Natal encerrado agradece, mostra os cardápios e não recebe pedidos', () => {
   const root = fixture();
   try {
     const result = runGenerator(root);
     assert.equal(result.status, 0, result.stderr);
     const html = fs.readFileSync(path.join(root, 'dist', 'jantar-de-natal-na-serra-da-mantiqueira', 'index.html'), 'utf8');
-    for (const text of ['Ceias de Natal 2026 esgotadas', 'Obrigado', 'Rever os cardápios', 'https://schema.org/SoldOut', 'Seleção de frios']) assert.ok(html.includes(text), text);
+    for (const text of ['As ceias de Natal 2026 em Campos do Jordão', 'Obrigado', 'Rever os cardápios', 'https://schema.org/SoldOut', 'Seleção de frios']) assert.ok(html.includes(text), text);
     assert.doesNotMatch(html, /R\$|noindex|Pedidos até 20\/12|até 15\/12/i);
     assert.ok(!html.includes('<form') && !html.includes('href="#pedido"') && !html.includes('pedido-ceia.js'));
   } finally { cleanup(root); }
@@ -61,40 +61,40 @@ test('Natal preserva identidade, campanha e arquivos LLM idênticos', () => {
     assert.doesNotMatch(html, /Imagem conceitual/);
     assert.doesNotMatch(html, /chef-em-casa|Registro real de Origens da Serra/);
     assert.equal(fs.readFileSync(path.join(root, 'dist', 'llm.txt'), 'utf8'), fs.readFileSync(path.join(root, 'dist', 'llms.txt'), 'utf8'));
-    assert.match(fs.readFileSync(path.join(root, 'dist', 'llms.txt'), 'utf8'), /Ceias de Natal 2026: esgotadas/);
+    assert.match(fs.readFileSync(path.join(root, 'dist', 'llms.txt'), 'utf8'), /Ceias de Natal 2026: edição encerrada/);
     assert.match(fs.readFileSync(path.join(root, 'dist', 'sitemap.xml'), 'utf8'), /jantar-de-natal-na-serra-da-mantiqueira/);
   } finally {
     cleanup(root);
   }
 });
 
-test('Réveillon esgotado preserva os cardápios e não recebe pedidos', () => {
+test('Réveillon encerrado preserva os cardápios e não recebe pedidos', () => {
   const root = fixture();
   try {
     const result = runGenerator(root);
     assert.equal(result.status, 0, result.stderr);
     const html = fs.readFileSync(path.join(root, 'dist', 'jantar-de-reveillon-na-serra-da-mantiqueira', 'index.html'), 'utf8');
-    for (const text of ['Ceias de Réveillon 2026–2027 esgotadas', 'Obrigado', 'Rever os cardápios', 'https://schema.org/SoldOut', 'id="encomendar"', 'Costelinha assada ao barbecue de romã', 'açafrão em pistilos', 'panko', 'Waldorf', 'pistache e mel trufado', 'Bacalhau confitado']) assert.ok(html.includes(text), text);
+    for (const text of ['As ceias de Réveillon 2026–2027 em Campos do Jordão', 'Obrigado', 'Rever os cardápios', 'https://schema.org/SoldOut', 'id="encomendar"', 'Costelinha assada ao barbecue de romã', 'açafrão em pistilos', 'panko', 'Waldorf', 'pistache e mel trufado', 'Bacalhau confitado']) assert.ok(html.includes(text), text);
     assert.doesNotMatch(html, /últimas vagas|27\/12|LimitedAvailability|solicitar_orcamento/i);
     assert.ok(!html.includes('<form') && !html.includes('href="#pedido"') && !html.includes('pedido-ceia.js'));
     assert.doesNotMatch(html, /R\$|4–6 pessoas|6–8 pessoas|8–10 pessoas|24\/12|20\/12|chef-em-casa|cardápio não é fechado/i);
     assert.doesNotMatch(html, /Trifle|Floresta Negra|três chocolates|Sobremesas à parte|750 g de cada|1 kg de cada/i);
     assert.match(html, /Pudim de leite condensado com baunilha/);
-    assert.equal((html.match(/Uma sobremesa incluída/g) ?? []).length, 2);
-    assert.match(html, /Duas sobremesas incluídas/);
+    assert.equal((html.match(/Incluía uma sobremesa/g) ?? []).length, 2);
+    assert.match(html, /Incluía duas sobremesas/);
     assert.ok(html.includes('Pavlova com creme, manga, maracujá e frutas frescas'));
     const menus = ['classica', 'celebracao', 'reserva'].map(id => html.match(new RegExp(`<article class="menu" id="${id}">([\\s\\S]*?)</article>`))?.[1]);
     assert.ok(menus.every(Boolean));
     for (const menu of menus.slice(1)) assert.ok(menu.includes('Burrata com pêssegos, presunto de Parma e tomatinhos confitados'));
     const links = [...html.matchAll(/href="(https:\/\/wa.me\/5512997710040[^\"]*)"/g)].map(m => new URL(m[1].replaceAll('&amp;', '&')).searchParams.get('text'));
-    assert.ok(links.length === 1 && links[0].includes('entrega da minha ceia de Réveillon'));
+    assert.ok(links.length === 1 && links[0].includes('jantar na serra'));
     assert.doesNotMatch(html, /creme de limão/i);
     assert.ok(html.includes('<li>Mousse de chocolate</li><li>Torta de limão-siciliano com merengue</li>'));
     assert.match(html, /Ceias de Réveillon.*Campos do Jordão/);
     const schema = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
     assert.equal(schema.find(s => s['@type'] === 'Service').serviceType, 'Ceias de Réveillon por encomenda');
     const llms = fs.readFileSync(path.join(root, 'dist', 'llms.txt'), 'utf8');
-    assert.match(llms, /Ceias de Réveillon 2026–2027: esgotadas/);
+    assert.match(llms, /Ceias de Réveillon 2026–2027: edição encerrada/);
     assert.doesNotMatch(llms, /últimas vagas/i);
     assert.doesNotMatch(fs.readFileSync(path.join(root, 'dist', 'jantar-de-natal-na-serra-da-mantiqueira', 'index.html'), 'utf8'), /href="\/jantar-de-reveillon/);
     assert.equal(llms, fs.readFileSync(path.join(root, 'dist', 'llm.txt'), 'utf8'));
